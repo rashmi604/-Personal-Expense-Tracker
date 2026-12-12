@@ -1,0 +1,114 @@
+// ============================================================================
+// FinPulse Power BI DAX Measures - Rashmi Rajput (@rashmi604)
+// Fact Table: cleaned_transactions
+// Relationships:
+//   budget_targets[budget_month] (1) -> cleaned_transactions[year_month] (*)
+//   category_budgets[category]   (1) -> cleaned_transactions[category]   (*)
+// ============================================================================
+
+Total Income =
+CALCULATE(
+    SUM(cleaned_transactions[amount]),
+    cleaned_transactions[type] = "Income"
+)
+
+Total Expenses =
+CALCULATE(
+    SUM(cleaned_transactions[amount]),
+    cleaned_transactions[type] = "Expense"
+)
+
+Total Savings =
+[Total Income] - [Total Expenses]
+
+Savings Rate % =
+DIVIDE([Total Savings], [Total Income], 0)
+
+Expense Transaction Count =
+CALCULATE(
+    COUNTROWS(cleaned_transactions),
+    cleaned_transactions[type] = "Expense"
+)
+
+Average Expense Ticket =
+DIVIDE([Total Expenses], [Expense Transaction Count], 0)
+
+Monthly Budget =
+AVERAGE(budget_targets[budget_limit])
+
+Budget Variance =
+SUMX(
+    VALUES(budget_targets[budget_month]),
+    CALCULATE(MAX(budget_targets[budget_limit]))
+) - [Total Expenses]
+
+Budget Utilization % =
+DIVIDE(
+    [Total Expenses],
+    SUMX(
+        VALUES(budget_targets[budget_month]),
+        CALCULATE(MAX(budget_targets[budget_limit]))
+    ),
+    0
+)
+
+Budget Status =
+VAR PeriodBudget =
+    SUMX(
+        VALUES(budget_targets[budget_month]),
+        CALCULATE(MAX(budget_targets[budget_limit]))
+    )
+VAR Ratio = DIVIDE([Total Expenses], PeriodBudget, 0)
+RETURN
+IF(
+    [Total Expenses] > PeriodBudget,
+    "Exceeded",
+    IF(Ratio >= 0.80, "Near Limit", "Within Budget")
+)
+
+Cumulative Net Savings =
+VAR CurrentMonth = MAX(budget_targets[budget_month])
+RETURN
+CALCULATE(
+    [Total Savings],
+    FILTER(
+        ALL(budget_targets),
+        budget_targets[budget_month] <= CurrentMonth
+    )
+)
+
+Category Budget Cap =
+VAR ActiveMonths = DISTINCTCOUNT(budget_targets[budget_month])
+RETURN
+SUMX(
+    VALUES(category_budgets[category]),
+    CALCULATE(MAX(category_budgets[monthly_limit])) * ActiveMonths
+)
+
+Category Budget Variance =
+[Category Budget Cap] - [Total Expenses]
+
+MoM Expense Growth % =
+VAR CurrentMonth = MAX(budget_targets[budget_month])
+VAR PrevMonth =
+    CALCULATE(
+        MAX(budget_targets[budget_month]),
+        FILTER(
+            ALL(budget_targets),
+            budget_targets[budget_month] < CurrentMonth
+        )
+    )
+VAR PrevExpenses =
+    CALCULATE(
+        [Total Expenses],
+        FILTER(
+            ALL(budget_targets),
+            budget_targets[budget_month] = PrevMonth
+        )
+    )
+RETURN
+IF(
+    ISBLANK(PrevMonth),
+    0,
+    DIVIDE([Total Expenses] - PrevExpenses, PrevExpenses, 0)
+)

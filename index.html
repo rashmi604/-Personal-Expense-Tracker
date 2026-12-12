@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FinPulse Personal Expense Tracker & Budget Intelligence Dashboard by Rashmi Rajput featuring multi-chart analytics, category caps, CSV data lab, and localStorage persistence.">
+  <title>FinPulse — Personal Expense Tracker &amp; Budget Analytics</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='34' font-weight='700' fill='%23ffffff'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Collapsible Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Sidebar Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">₹</div>
+        <div>
+          <span class="brand-name">FinPulse</span>
+          <span class="brand-tagline">Expense Intelligence</span>
+        </div>
+        <button type="button" id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close navigation menu">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Dashboard Sections">
+        <button type="button" class="nav-item active" data-view="overview" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">◈</span>
+          <span>Overview</span>
+        </button>
+        <button type="button" class="nav-item" data-view="ledger">
+          <span class="nav-icon" aria-hidden="true">≡</span>
+          <span>Transactions</span>
+          <span class="nav-pill" id="navTxCount">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="budgets">
+          <span class="nav-icon" aria-hidden="true">◎</span>
+          <span>Budgets &amp; Goals</span>
+        </button>
+        <button type="button" class="nav-item" data-view="datalab">
+          <span class="nav-icon" aria-hidden="true">⊞</span>
+          <span>Data Lab &amp; IQR</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="author-badge">
+          <div class="author-avatar" aria-hidden="true">RR</div>
+          <div>
+            <strong>Rashmi Rajput</strong>
+            <span>Data Analytics Suite</span>
+          </div>
+        </div>
+        <button type="button" id="themeToggleBtn" class="btn btn-ghost btn-block" aria-label="Toggle dark or light theme">
+          <span id="themeToggleIcon" aria-hidden="true">☾</span>
+          <span id="themeToggleLabel">Dark Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="openSidebarBtn" class="icon-btn mobile-only" aria-label="Open navigation menu">☰</button>
+          <div>
+            <h1 id="pageTitle">Executive Financial Overview</h1>
+            <p id="pageSubtitle" class="topbar-subtitle">Cashflow analytics, budget compliance &amp; spending intelligence</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="period-select-wrap">
+            <label for="monthFilter">Period</label>
+            <select id="monthFilter" aria-label="Filter dashboard by month">
+              <option value="all">All Months</option>
+            </select>
+          </div>
+          <button type="button" id="openAddModalBtn" class="btn btn-primary">+ Add Transaction</button>
+        </div>
+      </header>
+
+      <main class="main-area">
+        <!-- Smart Budget Alert Banner -->
+        <section id="budgetAlert" class="budget-alert hidden" role="alert" aria-live="polite">
+          <div class="budget-alert-left">
+            <span class="status-pill" id="budgetAlertBadge">WITHIN BUDGET</span>
+            <p id="budgetAlertMessage"></p>
+          </div>
+          <div class="budget-alert-right">
+            <div class="progress-track" aria-hidden="true">
+              <div id="budgetProgressBar" class="progress-fill"></div>
+            </div>
+            <span id="budgetProgressText" class="progress-label">0.0%</span>
+          </div>
+        </section>
+
+        <!-- VIEW 1: OVERVIEW -->
+        <section id="view-overview" class="view-section active" aria-label="Overview Dashboard">
+          <!-- 5-Card KPI Strip -->
+          <div class="kpi-strip">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-title">Total Income</span>
+                <span class="kpi-chip chip-teal">Inflow</span>
+              </div>
+              <div class="kpi-metric" id="totalIncomeValue">₹0.00</div>
+              <p class="kpi-foot" id="totalIncomeMeta">0 income entries</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-title">Total Expenses</span>
+                <span class="kpi-chip chip-rose">Outflow</span>
+              </div>
+              <div class="kpi-metric" id="totalExpensesValue">₹0.00</div>
+              <p class="kpi-foot" id="totalExpensesMeta">0 expense entries</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-title">Net Savings</span>
+                <span class="kpi-chip chip-teal" id="savingsRateBadge">0.0%</span>
+              </div>
+              <div class="kpi-metric" id="totalSavingsValue">₹0.00</div>
+              <p class="kpi-foot" id="totalSavingsMeta">Cumulative net savings</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-title">Monthly Budget</span>
+                <span class="kpi-chip chip-indigo" id="budgetStatusTag">On Track</span>
+              </div>
+              <div class="kpi-metric" id="monthlyBudgetValue">₹0.00</div>
+              <p class="kpi-foot" id="monthlyBudgetMeta">Budget threshold per month</p>
+            </article>
+
+            <article class="kpi-card kpi-card-highlight">
+              <div class="kpi-top">
+                <span class="kpi-title">Health Score</span>
+                <span class="kpi-chip chip-indigo" id="healthGradeBadge">A+</span>
+              </div>
+              <div class="kpi-metric" id="healthScoreValue">0.0 / 100</div>
+              <p class="kpi-foot" id="forecastMeta">Next-month est: ₹0.00</p>
+            </article>
+          </div>
+
+          <!-- Primary Analytics Row -->
+          <div class="analytics-grid-2">
+            <article class="panel chart-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Income vs. Expenses &amp; Budget</h2>
+                  <p class="panel-sub">Monthly cash inflow, outflow &amp; spending limit line</p>
+                </div>
+                <div class="inline-legend">
+                  <span><i class="dot dot-teal"></i>Income</span>
+                  <span><i class="dot dot-indigo"></i>Within</span>
+                  <span><i class="dot dot-rose"></i>Over</span>
+                  <span><i class="dash-line"></i>Budget</span>
+                </div>
+              </div>
+              <div class="canvas-box">
+                <canvas id="cashflowBarChart" aria-label="Monthly income versus expenses bar chart"></canvas>
+                <div id="cashflowTooltip" class="chart-tooltip hidden"></div>
+              </div>
+            </article>
+
+            <article class="panel chart-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Cumulative Savings Trajectory</h2>
+                  <p class="panel-sub">Monthly net surplus &amp; cumulative wealth curve</p>
+                </div>
+                <div class="inline-legend">
+                  <span><i class="dot dot-indigo"></i>Cumulative</span>
+                  <span><i class="dot dot-teal"></i>Monthly Net</span>
+                </div>
+              </div>
+              <div class="canvas-box">
+                <canvas id="savingsTrendChart" aria-label="Cumulative savings trajectory line chart"></canvas>
+                <div id="savingsTooltip" class="chart-tooltip hidden"></div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Secondary Analytics Row -->
+          <div class="analytics-grid-3">
+            <article class="panel chart-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Category Spend Mix</h2>
+                  <p class="panel-sub" id="pieChartSubtitle">Expense distribution across categories</p>
+                </div>
+              </div>
+              <div class="donut-layout">
+                <div class="donut-box">
+                  <canvas id="categoryPieChart" aria-label="Category expense distribution donut chart"></canvas>
+                  <div id="pieChartTooltip" class="chart-tooltip hidden"></div>
+                </div>
+                <ul id="categoryLegend" class="donut-legend" aria-label="Category legend"></ul>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Category Budget vs. Actual</h2>
+                  <p class="panel-sub" id="catBudgetSubtitle">Period utilization against category caps</p>
+                </div>
+              </div>
+              <div id="categoryBulletList" class="bullet-list"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Financial Health &amp; Insights</h2>
+                  <p class="panel-sub">Automated analytical summary &amp; IQR flags</p>
+                </div>
+              </div>
+              <div class="gauge-wrap">
+                <canvas id="healthGaugeChart" aria-label="Financial health score gauge"></canvas>
+              </div>
+              <ul id="smartInsightsList" class="insights-list"></ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 2: TRANSACTIONS LEDGER -->
+        <section id="view-ledger" class="view-section hidden" aria-label="Transactions Ledger">
+          <article class="panel">
+            <div class="panel-head wrap-head">
+              <div>
+                <h2>Transaction Ledger</h2>
+                <p class="panel-sub" id="historyCountText">Showing 0 transactions</p>
+              </div>
+              <div class="ledger-controls">
+                <input type="search" id="searchInput" placeholder="Search description or category..." aria-label="Search transactions">
+                <select id="typeFilter" aria-label="Filter by transaction type">
+                  <option value="all">All Types</option>
+                  <option value="Income">Income</option>
+                  <option value="Expense">Expense</option>
+                </select>
+                <select id="categoryFilter" aria-label="Filter by category">
+                  <option value="all">All Categories</option>
+                </select>
+                <select id="pageSizeSelect" aria-label="Rows per page">
+                  <option value="12">12 / page</option>
+                  <option value="25">25 / page</option>
+                  <option value="all">Show All</option>
+                </select>
+                <button type="button" id="exportFilteredCsvBtn" class="btn btn-outline btn-sm">Export Filtered CSV</button>
+              </div>
+            </div>
+
+            <div class="filtered-summary-bar" id="filteredSummaryBar">
+              <span>Filtered Inflow: <strong id="fltInflow">₹0.00</strong></span>
+              <span>Filtered Outflow: <strong id="fltOutflow">₹0.00</strong></span>
+              <span>Filtered Net: <strong id="fltNet">₹0.00</strong></span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th><button type="button" class="sort-btn" data-sort="id">ID <span class="sort-arrow"></span></button></th>
+                    <th><button type="button" class="sort-btn active" data-sort="date">Date <span class="sort-arrow">▼</span></button></th>
+                    <th>Description</th>
+                    <th><button type="button" class="sort-btn" data-sort="category">Category <span class="sort-arrow"></span></button></th>
+                    <th><button type="button" class="sort-btn" data-sort="type">Type <span class="sort-arrow"></span></button></th>
+                    <th class="text-right"><button type="button" class="sort-btn sort-right" data-sort="amount">Amount <span class="sort-arrow"></span></button></th>
+                    <th class="text-center">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="transactionTableBody"></tbody>
+              </table>
+            </div>
+
+            <div id="emptyState" class="empty-state hidden">
+              No transactions match the active filters. Try clearing filters or add a new entry.
+            </div>
+
+            <div class="pagination-bar" id="paginationBar">
+              <span id="paginationInfo" class="panel-sub">Page 1 of 1</span>
+              <div class="pagination-btns">
+                <button type="button" id="prevPageBtn" class="btn btn-outline btn-sm">Previous</button>
+                <button type="button" id="nextPageBtn" class="btn btn-outline btn-sm">Next</button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 3: BUDGETS & GOALS -->
+        <section id="view-budgets" class="view-section hidden" aria-label="Budgets and Savings Goals">
+          <div class="budgets-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Monthly Spending Limit</h2>
+                  <p class="panel-sub">Overall monthly expense ceiling checked across months</p>
+                </div>
+              </div>
+              <form id="budgetForm" class="inline-form-group">
+                <div class="field">
+                  <label for="budgetInput">Monthly Budget Target (₹)</label>
+                  <div class="input-action-row">
+                    <input type="number" id="budgetInput" min="1" step="any" required>
+                    <button type="submit" class="btn btn-primary">Save Limit</button>
+                  </div>
+                </div>
+              </form>
+              <button type="button" id="syncBudgetFromCatsBtn" class="btn btn-outline btn-sm">Sync Limit = Sum of Category Caps</button>
+
+              <hr class="divider">
+
+              <div class="panel-head">
+                <div>
+                  <h2>Savings Goal Tracker</h2>
+                  <p class="panel-sub">Track cumulative net savings toward your target milestone</p>
+                </div>
+              </div>
+              <form id="savingsGoalForm" class="inline-form-group">
+                <div class="field">
+                  <label for="savingsGoalInput">Cumulative Savings Goal (₹)</label>
+                  <div class="input-action-row">
+                    <input type="number" id="savingsGoalInput" min="1" step="any" required>
+                    <button type="submit" class="btn btn-primary">Update Goal</button>
+                  </div>
+                </div>
+              </form>
+              <div class="goal-progress-card">
+                <div class="goal-row">
+                  <span id="goalProgressLabel">₹0 of ₹2,00,000</span>
+                  <strong id="goalProgressPct">0%</strong>
+                </div>
+                <div class="progress-track">
+                  <div id="goalProgressBar" class="progress-fill progress-teal"></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Per-Category Monthly Caps</h2>
+                  <p class="panel-sub">Customize individual category budgets and inspect active-period status</p>
+                </div>
+              </div>
+              <div id="categoryBudgetEditor" class="cat-budget-grid"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 4: DATA LAB & EXPORT -->
+        <section id="view-datalab" class="view-section hidden" aria-label="Data Quality Lab and Exports">
+          <div class="datalab-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>CSV Data Cleaning &amp; Import Lab</h2>
+                  <p class="panel-sub">Parses ISO &amp; DD/MM/YYYY dates, strips ₹/INR formatting, imputes categories &amp; deduplicates</p>
+                </div>
+              </div>
+              <div class="datalab-actions">
+                <button type="button" id="importCsvBtn" class="btn btn-primary">Import &amp; Clean CSV</button>
+                <input type="file" id="importCsvInput" accept=".csv,text/csv" class="sr-only" aria-label="Import transactions CSV file">
+                <button type="button" id="exportCsvBtn" class="btn btn-outline">Export All Clean CSV</button>
+                <button type="button" id="exportJsonBtn" class="btn btn-outline">Export JSON Summary</button>
+                <button type="button" id="printReportBtn" class="btn btn-outline">Print Executive Report</button>
+                <button type="button" id="resetSampleBtn" class="btn btn-outline">Reset 90 Canonical Rows</button>
+                <button type="button" id="clearAllBtn" class="btn btn-danger-outline">Clear All Data</button>
+              </div>
+              <div class="audit-metrics-grid" id="dataLabAuditMetrics">
+                <div class="audit-stat"><span>Last Import Status</span><strong id="auditImportStatus">Canonical Dataset Loaded</strong></div>
+                <div class="audit-stat"><span>Active Clean Records</span><strong id="auditCleanCount">90</strong></div>
+                <div class="audit-stat"><span>IQR Upper Fence (1.5x)</span><strong id="auditIqrFence">₹0.00</strong></div>
+                <div class="audit-stat"><span>Statistical Outlier Flags</span><strong id="auditOutlierCount">0</strong></div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Tukey 1.5x IQR Outlier Inspector</h2>
+                  <p class="panel-sub">Expenses exceeding Q3 + 1.5 &times; IQR upper fence</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Date</th>
+                      <th>Category</th>
+                      <th>Description</th>
+                      <th class="text-right">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="outlierTableBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>FinPulse Personal Expense Tracker &amp; Budget Dashboard · Rashmi Rajput</span>
+        <span>Synchronized with Python ETL, Oracle SQL &amp; Power BI · Stored in <code>localStorage</code></span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Add / Edit Transaction Modal -->
+  <div id="txModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="txModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="txModalTitle">Add Transaction</h2>
+        <button type="button" id="closeTxModalBtn" class="icon-btn" aria-label="Close transaction modal">&times;</button>
+      </div>
+      <form id="transactionForm" novalidate>
+        <input type="hidden" id="txEditId" value="">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="txType">Transaction Type</label>
+            <select id="txType" required>
+              <option value="Expense">Expense</option>
+              <option value="Income">Income</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="txAmount">Amount (₹)</label>
+            <input type="number" id="txAmount" min="0.01" step="0.01" placeholder="e.g. 1450" required>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="txCategory">Category</label>
+            <select id="txCategory" required></select>
+          </div>
+          <div class="field">
+            <label for="txDate">Date</label>
+            <input type="date" id="txDate" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="txDescription">Description</label>
+          <input type="text" id="txDescription" maxlength="100" placeholder="e.g. Supermarket Monthly Groceries" required>
+        </div>
+        <p id="formError" class="form-error hidden" role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" id="cancelTxModalBtn" class="btn btn-outline">Cancel</button>
+          <button type="submit" id="saveTxBtn" class="btn btn-primary">Save Transaction</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast with Undo -->
+  <div id="statusToast" class="status-toast hidden" role="status" aria-live="polite">
+    <span id="statusToastMessage"></span>
+    <button type="button" id="statusToastAction" class="btn-toast-action hidden">Undo</button>
+  </div>
+
+  <script src="js/sample-data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

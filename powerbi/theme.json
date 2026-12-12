@@ -1,0 +1,55 @@
+{
+  "name": "FinPulse Indigo & Teal Analytics",
+  "dataColors": [
+    "#4F46E5",
+    "#0D9488",
+    "#0284C7",
+    "#F59E0B",
+    "#E11D48",
+    "#7C3AED",
+    "#10B981",
+    "#64748B"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0F172A",
+  "tableAccent": "#4F46E5",
+  "good": "#0D9488",
+  "neutral": "#D97706",
+  "bad": "#E11D48",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#E2E8F0" } },
+            "radius": 10
+          }
+        ],
+        "title": [
+          {
+            "fontColor": { "solid": { "color": "#0F172A" } },
+            "fontSize": 13,
+            "fontFamily": "Segoe UI"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#F4F6FB" } },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

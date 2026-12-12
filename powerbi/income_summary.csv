@@ -1,0 +1,5 @@
+category,transaction_count,total_amount,avg_amount,share_pct
+Salary,6,324000.0,54000.0,84.24
+Freelance,4,36000.0,9000.0,9.36
+Other Income,2,13100.0,6550.0,3.41
+Investment,3,11500.0,3833.33,2.99

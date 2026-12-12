@@ -1,0 +1,101 @@
+transaction_id,date,type,category,description,amount
+TX-2001,2026-07-01,Income,Salary,Monthly Tech Salary Credit,52000
+TX-2002,2026-07-02,Expense,Housing & Rent,Monthly Apartment Rent,"₹ 13,500.00"
+TX-2003,2026-07-04,Expense,Utilities & Bills,Electricity & Water Utility Bill,2150
+TX-2004,2026-07-06,Expense,Food & Dining,Supermarket Monthly Groceries,3400
+TX-2004,2026-07-06,Expense,Food & Dining,Supermarket Monthly Groceries,3400
+TX-2005,2026-07-08,Expense,,Metro Smart Card Recharge,1200
+TX-2006,2026-07-10,Expense,Utilities & Bills,Broadband Fiber & Mobile Recharge,1350
+TX-2007,2026-07-12,Expense,Food & Dining,Fresh Produce & Weekday Tiffin,1650
+TX-2008,2026-07-15,Income,Freelance,UI Wireframe & Dashboard Prototype,8500
+TX-2009,2026-07-17,Expense,Education,Python Data Analytics Certification,1600
+TX-2010,2026-07-19,Expense,Transportation,Fuel Refill & Auto Rides,1150
+TX-2011,2026-07-21,Expense,,Apollo Pharmacy & Vitamin D,850
+TX-2012,2026-07-23,Expense,Shopping,Office Ergonomic Mouse & Stand,1200
+TX-2013,2026-07-25,Expense,Food & Dining,Weekend Bistro Dinner,950
+TX-2014,2026-07-28,Expense,Entertainment,Multiplex Tickets & OTT Plan,1100
+TX-2015,2026-07-30,Expense,Shopping,Monsoon Footwear & Umbrella,1250
+TX-9901,2026-07-31,Expense,Shopping,Corrupted Missing Amount Row,
+TX-2016,2026-08-01,INCOME,  salary  ,Monthly Tech Salary Credit,52000
+TX-2017,2026-08-02,Expense,Housing & Rent,Monthly Apartment Rent,13500
+TX-2017,2026-08-02,Expense,Housing & Rent,Monthly Apartment Rent,13500
+TX-2018,2026-08-05,Expense,Utilities & Bills,Electricity & Society Maintenance,2400
+TX-2019,2026-08-07,expense,  food & dining  ,Monthly Groceries & Pantry Stock,3800
+TX-2020,2026-08-10,Expense,Transportation,Commute Pass & Cab Rides,1550
+TX-2021,2026-08-12,Expense,Utilities & Bills,Fiber Internet & Mobile Plan,1350
+TX-2022,2026-08-15,Income,Investment,Index Fund Quarterly Dividend,4200
+TX-2023,2026-08-17,Expense,Food & Dining,Lunch Meals & Coffee House,1850
+TX-2024,18/08/2026,Expense,Education,SQL Performance Tuning Books,1950
+TX-2025,2026-08-21,Expense,Healthcare,Dental Scaling & Clinic Consultation,1600
+TX-2026,2026-08-23,Expense,Shopping,Casual Wardrobe & Backpack,3450
+TX-2027,2026-08-25,Expense,Transportation,Intercity Bus & Fuel Refill,1300
+TX-2028,2026-08-27,Expense,Food & Dining,Independence Day Family Brunch,1100
+TX-2029,2026-08-29,Expense,Entertainment,Standup Comedy Show & Streaming,1650
+,2026-08-31,Income,,SQL Reporting Audit Gig,6800
+TX-2030,2026-09-01,Income,Salary,Monthly Tech Salary Credit,55000
+TX-2031,2026-09-02,Expense,Housing & Rent,Monthly Apartment Rent,13500
+TX-2032,2026-09-04,Expense,Utilities & Bills,Electricity & Water Utility Bill,1950
+TX-2033,2026-09-07,Expense,Food & Dining,Monthly Groceries & Dairy,3250
+TX-2034,2026-09-09,Expense,Transportation,Metro Card & Bike Servicing,1400
+TX-2035,2026-09-11,Expense,Utilities & Bills,Broadband & Prepaid Mobile,1350
+TX-2036,2026-09-14,Credit,Other Income,Credit Card Cashback & Tax Refund,3100
+TX-2037,2026-09-16,Expense,Food & Dining,Healthy Meal Prep & Cafe,1550
+TX-2038,2026-09-18,Expense,Education,Power BI Modeling Course,2100
+TX-2039,2026-09-21,Expense,Shopping,Home Kitchen Organizers,1800
+TX-2040,2026-09-23,Expense,Healthcare,Eye Checkup & Pharmacy,950
+TX-2041,2026-09-25,Expense,Transportation,Fuel & Airport Shuttle,900
+TX-2042,2026-09-27,Expense,Food & Dining,South Indian Dinner Outing,850
+TX-2043,2026-09-29,Expense,Entertainment,Movie Night & Book Club,1300
+TX-2044,2026-09-30,Expense,Shopping,Desk Lamp & Stationery,650
+TX-9902,2026-09-30,Expense,Shopping,Negative Reversal Test Row,-450
+TX-2045,2026-10-01,Income,Salary,Monthly Tech Salary Credit,55000
+TX-2046,2026-10-02,Expense,Housing & Rent,Monthly Apartment Rent,13500
+TX-2047,2026-10-05,Expense,Utilities & Bills,"Electricity, Gas & Maintenance",2500
+TX-2048,2026-10-07,Expense,Food & Dining,Festive Groceries & Dry Fruits,4600
+TX-2049,2026-10-10,Expense,Transportation,Festive Train Booking & Cab,2650
+TX-2050,2026-10-12,Expense,Utilities & Bills,Fiber Internet & Mobile Plan,"INR 1,400"
+TX-2051,2026-10-15,Income,Freelance,ETL Pipeline Consulting Project,11500
+TX-2052,2026-10-17,Expense,Shopping,Festive Ethnic Wear & Gifts,5600
+TX-DUP1,2026-10-17,Expense,Shopping,Festive Ethnic Wear & Gifts,5600
+TX-2053,2026-10-19,Expense,Food & Dining,Family Festive Dinner & Sweets,2250
+TX-2054,2026-10-21,Expense,Education,Cloud Data Exam Voucher,2800
+TX-2055,2026-10-23,Expense,Shopping,Noise-Canceling Headphones,3200
+TX-2056,2026-10-25,Expense,Healthcare,Annual Full-Body Blood Panel,1850
+TX-2057,2026-10-27,Expense,Transportation,Holiday Fuel & Highway Toll,1250
+TX-2058,2026-10-29,Expense,Entertainment,Cultural Concert & Dinner,2150
+,2026-10-30,Income,Investment,Equity Mutual Fund Dividend,3800
+TX-2059,2026-11-01,Income,Salary,Monthly Tech Salary Credit,55000
+TX-2060,2026-11-02,Expense,Housing & Rent,Monthly Apartment Rent,13500
+TX-2061,2026-11-05,Expense,Utilities & Bills,Winter Geyser Electricity & Water,2650
+TX-2062,2026-11-07,Expense,Food & Dining,Monthly Groceries & Fresh Produce,3600
+TX-2063,09-11-2026,Expense,Transportation,Metro Pass & Fuel Refill,1500
+TX-2064,2026-11-11,Expense,Utilities & Bills,Broadband & Mobile Plan,1350
+TX-2065,2026-11-14,Income,Freelance,Retail Sales Dashboard Freelance,9200
+TX-2066,2026-11-16,Expense,Food & Dining,Team Lunch & Cafe Visits,1900
+TX-2067,2026-11-18,Expense,Education,Statistical Modeling Workshop,2300
+TX-2068,2026-11-20,Expense,Shopping,Winter Jacket & Thermal Wear,3900
+TX-2069,2026-11-22,Expense,Healthcare,Physiotherapy & Pharmacy,1350
+TX-2070,2026-11-24,Expense,Transportation,Outstation Cab & Transit,1150
+TX-2071,2026-11-26,Expense,Food & Dining,Bakery & Weekend Takeout,950
+TX-2072,2026-11-28,Expense,Entertainment,Theatre Play & OTT Renewal,1650
+TX-2073,2026-11-30,Expense,Shopping,Running Shoes Replacement,1800
+,2026-11-30,Expense,Shopping,Running Shoes Replacement,1800
+TX-9903,2026-13-40,Expense,Healthcare,Corrupted Invalid Date Row,750
+TX-2074,2026-12-01,Income,Salary,Monthly Tech Salary Credit,55000
+TX-2075,2026-12-02,Expense,Housing & Rent,Monthly Apartment Rent,13500
+TX-2076,2026-12-04,Expense,Utilities & Bills,Room Heater Electricity & Gas,2950
+TX-2077,2026-12-06,Expense,Food & Dining,Monthly Groceries & Winter Meals,4100
+TX-2078,2026-12-08,Expense,Transportation,Year-End Flight & Airport Cab,4400
+TX-2079,2026-12-10,Expense,Utilities & Bills,Broadband & Mobile Plan,1400
+TX-2080,2026-12-12,Income,Other Income,Year-End Performance Bonus,10000
+TX-2081,2026-12-14,Expense,Shopping,Winter Travel Gear & Gifts,5400
+TX-2082,2026-12-16,Expense,Food & Dining,Year-End Reunion Dinner,2450
+TX-2083,2026-12-18,Expense,Education,Project Binding & Cloud Credits,1900
+TX-2084,2026-12-20,Expense,Healthcare,Dental Checkup & Medicine,1450
+TX-2085,2026-12-22,Expense,Transportation,City Cab & Fuel Refill,1350
+TX-2086,2026-12-24,Expense,Shopping,Smart Fitness Band,2650
+TX-2087,2026-12-27,Expense,Entertainment,Year-End Concert & Cinema,2500
+TX-2087,2026-12-27,Expense,Entertainment,Year-End Concert & Cinema,2500
+TX-9904,2026-12-28,Expense,Shopping,Zero Amount Test Row,0
+TX-2088,2026-12-29,Income,Investment,Sovereign Bond Interest Payout,3500
+TX-DUP2,2026-12-29,Income,Investment,Sovereign Bond Interest Payout,3500
