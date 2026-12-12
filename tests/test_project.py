@@ -295,76 +295,79 @@ class TestCrossLayerAndArtifacts(unittest.TestCase):
         )
 
         conn = sqlite3.connect(":memory:")
-        conn.execute("CREATE TABLE BUDGET (BUDGET_ID INT PRIMARY KEY, BUDGET_MONTH TEXT UNIQUE, BUDGET_LIMIT REAL)")
-        conn.execute("CREATE TABLE CATEGORY_BUDGET (CATEGORY_BUDGET_ID INT PRIMARY KEY, CATEGORY TEXT UNIQUE, MONTHLY_LIMIT REAL)")
-        conn.execute(
-            "CREATE TABLE EXPENSES (TRANSACTION_ID TEXT PRIMARY KEY, TX_DATE TEXT, BUDGET_MONTH TEXT, TRANSACTION_TYPE TEXT, CATEGORY TEXT, DESCRIPTION TEXT, AMOUNT REAL)"
-        )
-        conn.executemany("INSERT INTO BUDGET VALUES (?, ?, ?)", [(int(b[0]), b[1], float(b[2])) for b in budget_rows])
-        conn.executemany("INSERT INTO CATEGORY_BUDGET VALUES (?, ?, ?)", [(int(c[0]), c[1], float(c[2])) for c in cat_budget_rows])
-        conn.executemany("INSERT INTO EXPENSES VALUES (?, ?, ?, ?, ?, ?, ?)", [(e[0], e[1], e[2], e[3], e[4], e[5], float(e[6])) for e in exp_rows])
-
-        income, expenses, savings = conn.execute(
-            """
-            SELECT
-                COALESCE(SUM(CASE WHEN TRANSACTION_TYPE = 'Income' THEN AMOUNT ELSE 0 END), 0),
-                COALESCE(SUM(CASE WHEN TRANSACTION_TYPE = 'Expense' THEN AMOUNT ELSE 0 END), 0),
-                COALESCE(SUM(CASE WHEN TRANSACTION_TYPE = 'Income' THEN AMOUNT ELSE -AMOUNT END), 0)
-            FROM EXPENSES
-            """
-        ).fetchone()
-        self.assertEqual((income, expenses, savings), (384600.0, 223800.0, 160800.0))
-
-        monthly_sql = conn.execute(
-            """
-            WITH m AS (
-                SELECT
-                    b.BUDGET_MONTH,
-                    COALESCE(SUM(CASE WHEN e.TRANSACTION_TYPE = 'Expense' THEN e.AMOUNT ELSE 0 END), 0) AS EXP,
-                    b.BUDGET_LIMIT,
-                    CASE
-                        WHEN COALESCE(SUM(CASE WHEN e.TRANSACTION_TYPE = 'Expense' THEN e.AMOUNT ELSE 0 END), 0) > b.BUDGET_LIMIT THEN 'EXCEEDED'
-                        WHEN COALESCE(SUM(CASE WHEN e.TRANSACTION_TYPE = 'Expense' THEN e.AMOUNT ELSE 0 END), 0) / b.BUDGET_LIMIT >= 0.80 THEN 'NEAR LIMIT'
-                        ELSE 'WITHIN BUDGET'
-                    END AS STATUS
-                FROM BUDGET b
-                LEFT JOIN EXPENSES e ON b.BUDGET_MONTH = e.BUDGET_MONTH
-                GROUP BY b.BUDGET_MONTH, b.BUDGET_LIMIT
+        try:
+            conn.execute("CREATE TABLE BUDGET (BUDGET_ID INT PRIMARY KEY, BUDGET_MONTH TEXT UNIQUE, BUDGET_LIMIT REAL)")
+            conn.execute("CREATE TABLE CATEGORY_BUDGET (CATEGORY_BUDGET_ID INT PRIMARY KEY, CATEGORY TEXT UNIQUE, MONTHLY_LIMIT REAL)")
+            conn.execute(
+                "CREATE TABLE EXPENSES (TRANSACTION_ID TEXT PRIMARY KEY, TX_DATE TEXT, BUDGET_MONTH TEXT, TRANSACTION_TYPE TEXT, CATEGORY TEXT, DESCRIPTION TEXT, AMOUNT REAL)"
             )
-            SELECT
-                BUDGET_MONTH,
-                EXP,
-                EXP - COALESCE(LAG(EXP) OVER (ORDER BY BUDGET_MONTH), EXP) AS MOM_CHANGE,
-                STATUS
-            FROM m
-            ORDER BY BUDGET_MONTH
-            """
-        ).fetchall()
-        self.assertEqual([r[0] for r in monthly_sql if r[3] == "EXCEEDED"], ["2026-10", "2026-12"])
-        self.assertEqual([r[0] for r in monthly_sql if r[3] == "NEAR LIMIT"], ["2026-08", "2026-11"])
-        self.assertEqual(monthly_sql[1][2], 4150.0)
+            conn.executemany("INSERT INTO BUDGET VALUES (?, ?, ?)", [(int(b[0]), b[1], float(b[2])) for b in budget_rows])
+            conn.executemany("INSERT INTO CATEGORY_BUDGET VALUES (?, ?, ?)", [(int(c[0]), c[1], float(c[2])) for c in cat_budget_rows])
+            conn.executemany("INSERT INTO EXPENSES VALUES (?, ?, ?, ?, ?, ?, ?)", [(e[0], e[1], e[2], e[3], e[4], e[5], float(e[6])) for e in exp_rows])
 
-        cat_over = conn.execute(
-            """
-            SELECT cb.CATEGORY
-            FROM CATEGORY_BUDGET cb
-            LEFT JOIN EXPENSES e ON cb.CATEGORY = e.CATEGORY AND e.TRANSACTION_TYPE = 'Expense'
-            GROUP BY cb.CATEGORY, cb.MONTHLY_LIMIT
-            HAVING COALESCE(SUM(e.AMOUNT), 0) > cb.MONTHLY_LIMIT * (SELECT COUNT(*) FROM BUDGET)
-            """
-        ).fetchall()
-        self.assertEqual([r[0] for r in cat_over], ["Shopping"])
+            income, expenses, savings = conn.execute(
+                """
+                SELECT
+                    COALESCE(SUM(CASE WHEN TRANSACTION_TYPE = 'Income' THEN AMOUNT ELSE 0 END), 0),
+                    COALESCE(SUM(CASE WHEN TRANSACTION_TYPE = 'Expense' THEN AMOUNT ELSE 0 END), 0),
+                    COALESCE(SUM(CASE WHEN TRANSACTION_TYPE = 'Income' THEN AMOUNT ELSE -AMOUNT END), 0)
+                FROM EXPENSES
+                """
+            ).fetchone()
+            self.assertEqual((income, expenses, savings), (384600.0, 223800.0, 160800.0))
 
-        final_running = conn.execute(
-            """
-            SELECT SUM(CASE WHEN TRANSACTION_TYPE = 'Income' THEN AMOUNT ELSE -AMOUNT END)
-                OVER (ORDER BY TX_DATE, TRANSACTION_ID ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
-            FROM EXPENSES
-            ORDER BY TX_DATE DESC, TRANSACTION_ID DESC
-            LIMIT 1
-            """
-        ).fetchone()[0]
-        self.assertEqual(final_running, 160800.0)
+            monthly_sql = conn.execute(
+                """
+                WITH m AS (
+                    SELECT
+                        b.BUDGET_MONTH,
+                        COALESCE(SUM(CASE WHEN e.TRANSACTION_TYPE = 'Expense' THEN e.AMOUNT ELSE 0 END), 0) AS EXP,
+                        b.BUDGET_LIMIT,
+                        CASE
+                            WHEN COALESCE(SUM(CASE WHEN e.TRANSACTION_TYPE = 'Expense' THEN e.AMOUNT ELSE 0 END), 0) > b.BUDGET_LIMIT THEN 'EXCEEDED'
+                            WHEN COALESCE(SUM(CASE WHEN e.TRANSACTION_TYPE = 'Expense' THEN e.AMOUNT ELSE 0 END), 0) / b.BUDGET_LIMIT >= 0.80 THEN 'NEAR LIMIT'
+                            ELSE 'WITHIN BUDGET'
+                        END AS STATUS
+                    FROM BUDGET b
+                    LEFT JOIN EXPENSES e ON b.BUDGET_MONTH = e.BUDGET_MONTH
+                    GROUP BY b.BUDGET_MONTH, b.BUDGET_LIMIT
+                )
+                SELECT
+                    BUDGET_MONTH,
+                    EXP,
+                    EXP - COALESCE(LAG(EXP) OVER (ORDER BY BUDGET_MONTH), EXP) AS MOM_CHANGE,
+                    STATUS
+                FROM m
+                ORDER BY BUDGET_MONTH
+                """
+            ).fetchall()
+            self.assertEqual([r[0] for r in monthly_sql if r[3] == "EXCEEDED"], ["2026-10", "2026-12"])
+            self.assertEqual([r[0] for r in monthly_sql if r[3] == "NEAR LIMIT"], ["2026-08", "2026-11"])
+            self.assertEqual(monthly_sql[1][2], 4150.0)
+
+            cat_over = conn.execute(
+                """
+                SELECT cb.CATEGORY
+                FROM CATEGORY_BUDGET cb
+                LEFT JOIN EXPENSES e ON cb.CATEGORY = e.CATEGORY AND e.TRANSACTION_TYPE = 'Expense'
+                GROUP BY cb.CATEGORY, cb.MONTHLY_LIMIT
+                HAVING COALESCE(SUM(e.AMOUNT), 0) > cb.MONTHLY_LIMIT * (SELECT COUNT(*) FROM BUDGET)
+                """
+            ).fetchall()
+            self.assertEqual([r[0] for r in cat_over], ["Shopping"])
+
+            final_running = conn.execute(
+                """
+                SELECT SUM(CASE WHEN TRANSACTION_TYPE = 'Income' THEN AMOUNT ELSE -AMOUNT END)
+                    OVER (ORDER BY TX_DATE, TRANSACTION_ID ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+                FROM EXPENSES
+                ORDER BY TX_DATE DESC, TRANSACTION_ID DESC
+                LIMIT 1
+                """
+            ).fetchone()[0]
+            self.assertEqual(final_running, 160800.0)
+        finally:
+            conn.close()
 
     def test_oracle_sql_defensive_standards(self) -> None:
         for sql_name in ("schema.sql", "sample_data.sql", "queries.sql", "budget_check.sql", "run_all.sql"):

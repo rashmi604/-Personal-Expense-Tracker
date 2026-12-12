@@ -1230,7 +1230,7 @@
     for (let r = 1; r < parsed.length; r++) {
       const cols = parsed[r];
       const dateStr = parseFlexibleDate(cols[idxDate]);
-      const amtStr = String(cols[idxAmount] || "").replace(/(?:INR|RS\.?)/gi, "").replace(/[₹$,\s]/g, "");
+      const amtStr = String(cols[idxAmount] || "").replace(/\b(?:INR|RS)\b\.?/gi, "").replace(/[₹$,\s]/g, "");
       const amount = parseFloat(amtStr);
 
       if (!dateStr || !Number.isFinite(amount) || amount <= 0) {

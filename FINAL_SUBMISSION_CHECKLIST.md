@@ -1,8 +1,12 @@
 # Final Submission Checklist
 
 **Project:** FinPulse — Personal Expense Tracker and Budget Analytics Dashboard  
-**Author:** Rashmi Rajput  
+**Student Name:** Rashmi Rajput  
+**Roll Number:** `2500320100900`  
+**Admission Number:** `2025B01011051`  
+**Email Address:** `rashmi.25b01011051@abes.ac.in`  
 **GitHub Repository:** `https://github.com/rashmi604/-Personal-Expense-Tracker.git`  
+**Live Deployed URL:** `https://rashmi604.github.io/-Personal-Expense-Tracker/`  
 **Branch:** `main`
 
 ---
@@ -39,7 +43,8 @@
 
 ### Automated Tests & Documentation (`tests/`, `README.md`, `docs/`)
 - [x] `tests/test_project.py` — 14 `unittest` checks covering ETL edge cases, 90-row `JS == CSV == SQL` parity, `sqlite3` equivalence, SQL standards, and Power BI artifacts.
-- [x] `README.md`, `docs/project_report.md`, `docs/data_quality_report.md` — Authored for Rashmi Rajput (`@rashmi604`).
+- [x] `docs/FinPulse_Project_Report_Rashmi_Rajput.pdf` — Formal 22-page academic PDF report with Cover Page, TOC, Vector Architecture Diagrams, 7 Matplotlib EDA charts, 4 live GitHub Pages screenshots, and Appendices A–D.
+- [x] `README.md`, `docs/project_report.md`, `docs/data_quality_report.md` — Authored for Rashmi Rajput (`2500320100900`).
 - [x] `docs/screenshots/` — Live browser screenshots of redesigned FinPulse dashboard.
 
 ---

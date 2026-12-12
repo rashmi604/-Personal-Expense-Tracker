@@ -1,6 +1,11 @@
 # FinPulse — Personal Expense Tracker and Budget Analytics Dashboard
 
-An end-to-end **College Data Analytics & Visualization Project** uniting a multi-view interactive web dashboard, an automated Python & Pandas ETL + statistical scoring pipeline, an Oracle SQL & PL/SQL relational database with automated alert triggers, a 14-test verification suite, and a Power BI Desktop star-schema report package.
+**Live Deployed Dashboard:** [https://rashmi604.github.io/-Personal-Expense-Tracker/](https://rashmi604.github.io/-Personal-Expense-Tracker/)  
+**GitHub Repository:** [https://github.com/rashmi604/-Personal-Expense-Tracker](https://github.com/rashmi604/-Personal-Expense-Tracker)  
+**Formal PDF Report (22 Pages):** [docs/FinPulse_Project_Report_Rashmi_Rajput.pdf](./docs/FinPulse_Project_Report_Rashmi_Rajput.pdf)  
+**Author:** Rashmi Rajput (`Roll No: 2500320100900` | `Admission No: 2025B01011051` | `rashmi.25b01011051@abes.ac.in`)
+
+An end-to-end **College Data Analytics & Visualization Project** uniting a live GitHub Pages interactive web dashboard, an automated Python & Pandas ETL + statistical scoring pipeline, an Oracle SQL & PL/SQL relational database with automated alert triggers, a 14-test verification suite, and a Power BI Desktop star-schema report package.
 
 ---
 
@@ -98,7 +103,7 @@ pip install -r requirements.txt
 ```
 
 ### 2. Launch the Web Dashboard
-Open `index.html` in a modern browser, or start a local static server:
+Visit the live GitHub Pages deployment at [`https://rashmi604.github.io/-Personal-Expense-Tracker/`](https://rashmi604.github.io/-Personal-Expense-Tracker/), open `index.html` locally in a modern browser, or start a local static server:
 ```bash
 python -m http.server 8000
 ```
@@ -158,4 +163,5 @@ Across the `90` cleaned transactions with a monthly budget of **₹40,000.00** (
 
 ---
 
-**Author:** Rashmi Rajput | **GitHub:** [@rashmi604](https://github.com/rashmi604/-Personal-Expense-Tracker)
+**Author:** Rashmi Rajput (`Roll No: 2500320100900` | `Admission No: 2025B01011051` | `rashmi.25b01011051@abes.ac.in`)  
+**GitHub:** [https://github.com/rashmi604/-Personal-Expense-Tracker](https://github.com/rashmi604/-Personal-Expense-Tracker) | **Live App:** [https://rashmi604.github.io/-Personal-Expense-Tracker/](https://rashmi604.github.io/-Personal-Expense-Tracker/)

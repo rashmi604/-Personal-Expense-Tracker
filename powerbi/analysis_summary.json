@@ -1,111 +1,111 @@
 {
-    "cleaning_stats":  {
-                           "raw_rows":  100,
-                           "dropped_invalid_date":  1,
-                           "dropped_invalid_amount":  3,
-                           "dropped_missing_or_invalid":  4,
-                           "coerced_types":  1,
-                           "duplicates_removed_by_id":  3,
-                           "duplicates_removed_by_signature":  3,
-                           "duplicates_removed":  6,
-                           "imputed_categories":  3,
-                           "generated_ids":  2,
-                           "cleaned_rows":  90
-                       },
-    "outlier_audit":  {
-                          "q1":  1350,
-                          "q3":  2875,
-                          "iqr":  1525,
-                          "upper_cutoff":  5162.5,
-                          "outlier_count":  8,
-                          "categories":  {
-                                             "Housing \u0026 Rent":  6,
-                                             "Shopping":  2
-                                         },
-                          "flagged_records":  [
-                                                  {
-                                                      "transaction_id":  "TX-2046",
-                                                      "date":  "2026-10-02",
-                                                      "category":  "Housing \u0026 Rent",
-                                                      "description":  "Monthly Apartment Rent",
-                                                      "amount":  13500
-                                                  },
-                                                  {
-                                                      "transaction_id":  "TX-2060",
-                                                      "date":  "2026-11-02",
-                                                      "category":  "Housing \u0026 Rent",
-                                                      "description":  "Monthly Apartment Rent",
-                                                      "amount":  13500
-                                                  },
-                                                  {
-                                                      "transaction_id":  "TX-2075",
-                                                      "date":  "2026-12-02",
-                                                      "category":  "Housing \u0026 Rent",
-                                                      "description":  "Monthly Apartment Rent",
-                                                      "amount":  13500
-                                                  },
-                                                  {
-                                                      "transaction_id":  "TX-2017",
-                                                      "date":  "2026-08-02",
-                                                      "category":  "Housing \u0026 Rent",
-                                                      "description":  "Monthly Apartment Rent",
-                                                      "amount":  13500
-                                                  },
-                                                  {
-                                                      "transaction_id":  "TX-2002",
-                                                      "date":  "2026-07-02",
-                                                      "category":  "Housing \u0026 Rent",
-                                                      "description":  "Monthly Apartment Rent",
-                                                      "amount":  13500
-                                                  },
-                                                  {
-                                                      "transaction_id":  "TX-2031",
-                                                      "date":  "2026-09-02",
-                                                      "category":  "Housing \u0026 Rent",
-                                                      "description":  "Monthly Apartment Rent",
-                                                      "amount":  13500
-                                                  },
-                                                  {
-                                                      "transaction_id":  "TX-2052",
-                                                      "date":  "2026-10-17",
-                                                      "category":  "Shopping",
-                                                      "description":  "Festive Ethnic Wear \u0026 Gifts",
-                                                      "amount":  5600
-                                                  },
-                                                  {
-                                                      "transaction_id":  "TX-2081",
-                                                      "date":  "2026-12-14",
-                                                      "category":  "Shopping",
-                                                      "description":  "Winter Travel Gear \u0026 Gifts",
-                                                      "amount":  5400
-                                                  }
-                                              ]
-                      },
-    "financial_health":  {
-                             "score":  90.98,
-                             "grade":  "A+",
-                             "breakdown":  {
-                                               "savings_rate_pts":  35,
-                                               "monthly_budget_pts":  25.55,
-                                               "category_discipline_pts":  17.5,
-                                               "expense_stability_pts":  12.93
-                                           }
-                         },
-    "expense_forecast":  {
-                             "projected_expense":  42055,
-                             "trend":  "Stable"
-                         },
-    "total_income":  384600,
-    "total_expenses":  223800,
-    "total_savings":  160800,
-    "savings_rate_pct":  41.81,
-    "monthly_budget":  40000,
-    "months_over_budget":  [
-                               "2026-10",
-                               "2026-12"
-                           ],
-    "months_near_limit":  [
-                              "2026-08",
-                              "2026-11"
-                          ]
+  "cleaning_stats": {
+    "raw_rows": 100,
+    "dropped_invalid_date": 1,
+    "dropped_invalid_amount": 3,
+    "dropped_missing_or_invalid": 4,
+    "coerced_types": 1,
+    "duplicates_removed_by_id": 3,
+    "duplicates_removed_by_signature": 3,
+    "duplicates_removed": 6,
+    "imputed_categories": 3,
+    "generated_ids": 2,
+    "cleaned_rows": 90
+  },
+  "outlier_audit": {
+    "q1": 1350.0,
+    "q3": 2875.0,
+    "iqr": 1525.0,
+    "upper_cutoff": 5162.5,
+    "outlier_count": 8,
+    "categories": {
+      "Housing & Rent": 6,
+      "Shopping": 2
+    },
+    "flagged_records": [
+      {
+        "transaction_id": "TX-2002",
+        "date": "2026-07-02",
+        "category": "Housing & Rent",
+        "description": "Monthly Apartment Rent",
+        "amount": 13500.0
+      },
+      {
+        "transaction_id": "TX-2017",
+        "date": "2026-08-02",
+        "category": "Housing & Rent",
+        "description": "Monthly Apartment Rent",
+        "amount": 13500.0
+      },
+      {
+        "transaction_id": "TX-2031",
+        "date": "2026-09-02",
+        "category": "Housing & Rent",
+        "description": "Monthly Apartment Rent",
+        "amount": 13500.0
+      },
+      {
+        "transaction_id": "TX-2046",
+        "date": "2026-10-02",
+        "category": "Housing & Rent",
+        "description": "Monthly Apartment Rent",
+        "amount": 13500.0
+      },
+      {
+        "transaction_id": "TX-2060",
+        "date": "2026-11-02",
+        "category": "Housing & Rent",
+        "description": "Monthly Apartment Rent",
+        "amount": 13500.0
+      },
+      {
+        "transaction_id": "TX-2075",
+        "date": "2026-12-02",
+        "category": "Housing & Rent",
+        "description": "Monthly Apartment Rent",
+        "amount": 13500.0
+      },
+      {
+        "transaction_id": "TX-2052",
+        "date": "2026-10-17",
+        "category": "Shopping",
+        "description": "Festive Ethnic Wear & Gifts",
+        "amount": 5600.0
+      },
+      {
+        "transaction_id": "TX-2081",
+        "date": "2026-12-14",
+        "category": "Shopping",
+        "description": "Winter Travel Gear & Gifts",
+        "amount": 5400.0
+      }
+    ]
+  },
+  "financial_health": {
+    "score": 90.98,
+    "grade": "A+",
+    "breakdown": {
+      "savings_rate_pts": 35.0,
+      "monthly_budget_pts": 25.55,
+      "category_discipline_pts": 17.5,
+      "expense_stability_pts": 12.93
+    }
+  },
+  "expense_forecast": {
+    "projected_expense": 42055.0,
+    "trend": "Stable"
+  },
+  "total_income": 384600.0,
+  "total_expenses": 223800.0,
+  "total_savings": 160800.0,
+  "savings_rate_pct": 41.81,
+  "monthly_budget": 40000.0,
+  "months_over_budget": [
+    "2026-10",
+    "2026-12"
+  ],
+  "months_near_limit": [
+    "2026-08",
+    "2026-11"
+  ]
 }

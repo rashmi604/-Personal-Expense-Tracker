@@ -1,49 +1,49 @@
 year_month,month_name,category,transaction_count,total_amount
-2026-07,Jul 2026,Housing & Rent,,13500.0
+2026-07,Jul 2026,Housing & Rent,1,13500.0
 2026-07,Jul 2026,Food & Dining,3,6000.0
 2026-07,Jul 2026,Utilities & Bills,2,3500.0
 2026-07,Jul 2026,Shopping,2,2450.0
 2026-07,Jul 2026,Transportation,2,2350.0
-2026-07,Jul 2026,Education,,1600.0
-2026-07,Jul 2026,Entertainment,,1100.0
-2026-07,Jul 2026,Healthcare,,850.0
-2026-08,Aug 2026,Housing & Rent,,13500.0
+2026-07,Jul 2026,Education,1,1600.0
+2026-07,Jul 2026,Entertainment,1,1100.0
+2026-07,Jul 2026,Healthcare,1,850.0
+2026-08,Aug 2026,Housing & Rent,1,13500.0
 2026-08,Aug 2026,Food & Dining,3,6750.0
 2026-08,Aug 2026,Utilities & Bills,2,3750.0
-2026-08,Aug 2026,Shopping,,3450.0
+2026-08,Aug 2026,Shopping,1,3450.0
 2026-08,Aug 2026,Transportation,2,2850.0
-2026-08,Aug 2026,Education,,1950.0
-2026-08,Aug 2026,Entertainment,,1650.0
-2026-08,Aug 2026,Healthcare,,1600.0
-2026-09,Sep 2026,Housing & Rent,,13500.0
+2026-08,Aug 2026,Education,1,1950.0
+2026-08,Aug 2026,Entertainment,1,1650.0
+2026-08,Aug 2026,Healthcare,1,1600.0
+2026-09,Sep 2026,Housing & Rent,1,13500.0
 2026-09,Sep 2026,Food & Dining,3,5650.0
 2026-09,Sep 2026,Utilities & Bills,2,3300.0
 2026-09,Sep 2026,Shopping,2,2450.0
 2026-09,Sep 2026,Transportation,2,2300.0
-2026-09,Sep 2026,Education,,2100.0
-2026-09,Sep 2026,Entertainment,,1300.0
-2026-09,Sep 2026,Healthcare,,950.0
-2026-10,Oct 2026,Housing & Rent,,13500.0
+2026-09,Sep 2026,Education,1,2100.0
+2026-09,Sep 2026,Entertainment,1,1300.0
+2026-09,Sep 2026,Healthcare,1,950.0
+2026-10,Oct 2026,Housing & Rent,1,13500.0
 2026-10,Oct 2026,Shopping,2,8800.0
 2026-10,Oct 2026,Food & Dining,2,6850.0
 2026-10,Oct 2026,Transportation,2,3900.0
 2026-10,Oct 2026,Utilities & Bills,2,3900.0
-2026-10,Oct 2026,Education,,2800.0
-2026-10,Oct 2026,Entertainment,,2150.0
-2026-10,Oct 2026,Healthcare,,1850.0
-2026-11,Nov 2026,Housing & Rent,,13500.0
+2026-10,Oct 2026,Education,1,2800.0
+2026-10,Oct 2026,Entertainment,1,2150.0
+2026-10,Oct 2026,Healthcare,1,1850.0
+2026-11,Nov 2026,Housing & Rent,1,13500.0
 2026-11,Nov 2026,Food & Dining,3,6450.0
 2026-11,Nov 2026,Shopping,2,5700.0
 2026-11,Nov 2026,Utilities & Bills,2,4000.0
 2026-11,Nov 2026,Transportation,2,2650.0
-2026-11,Nov 2026,Education,,2300.0
-2026-11,Nov 2026,Entertainment,,1650.0
-2026-11,Nov 2026,Healthcare,,1350.0
-2026-12,Dec 2026,Housing & Rent,,13500.0
+2026-11,Nov 2026,Education,1,2300.0
+2026-11,Nov 2026,Entertainment,1,1650.0
+2026-11,Nov 2026,Healthcare,1,1350.0
+2026-12,Dec 2026,Housing & Rent,1,13500.0
 2026-12,Dec 2026,Shopping,2,8050.0
 2026-12,Dec 2026,Food & Dining,2,6550.0
 2026-12,Dec 2026,Transportation,2,5750.0
 2026-12,Dec 2026,Utilities & Bills,2,4350.0
-2026-12,Dec 2026,Entertainment,,2500.0
-2026-12,Dec 2026,Education,,1900.0
-2026-12,Dec 2026,Healthcare,,1450.0
+2026-12,Dec 2026,Entertainment,1,2500.0
+2026-12,Dec 2026,Education,1,1900.0
+2026-12,Dec 2026,Healthcare,1,1450.0

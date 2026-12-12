@@ -144,7 +144,7 @@ def _parse_amount_series(series: pd.Series) -> pd.Series:
     """Strip common currency prefixes, symbols, and commas before numeric coercion."""
     cleaned = (
         series.astype("string")
-        .str.replace(r"(?i)\b(?:INR|RS\.?)\b", "", regex=True)
+        .str.replace(r"(?i)\b(?:INR|RS)\b\.?", "", regex=True)
         .str.replace(r"[₹$,\s]", "", regex=True)
         .replace("", pd.NA)
     )

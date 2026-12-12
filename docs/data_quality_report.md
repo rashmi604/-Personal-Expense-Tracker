@@ -25,7 +25,7 @@ Generated automatically by `expense_analysis.py`.
 - **IQR:** INR 1,525.00
 - **Upper Outlier Cutoff (`Q3 + 1.5 * IQR`):** INR 5,162.50
 - **Flagged Expense Records:** 8 ({'Housing & Rent': 6, 'Shopping': 2})
-- **Treatment Policy:** Retained 8 upper-tail records across Housing & Rent (6), Shopping (2) (e.g., TX-2046 (Housing & Rent: INR 13,500.00), TX-2060 (Housing & Rent: INR 13,500.00), TX-2075 (Housing & Rent: INR 13,500.00)) after verifying they represent legitimate transactions.
+- **Treatment Policy:** Retained 8 upper-tail records across Housing & Rent (6), Shopping (2) (e.g., TX-2002 (Housing & Rent: INR 13,500.00), TX-2017 (Housing & Rent: INR 13,500.00), TX-2031 (Housing & Rent: INR 13,500.00)) after verifying they represent legitimate transactions.
 
 ## 3. Verified Headline KPIs, Health Score & Forecast
 

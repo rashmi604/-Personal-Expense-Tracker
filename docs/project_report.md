@@ -2,8 +2,12 @@
 
 **Project Title:** FinPulse — Personal Expense Tracker and Budget Analytics Dashboard  
 **Domain:** Data Analytics, Data Visualization, Web Application Engineering & Oracle DBMS  
-**Author:** Rashmi Rajput  
-**GitHub Repository:** `https://github.com/rashmi604/-Personal-Expense-Tracker`
+**Student Name:** Rashmi Rajput  
+**Roll Number:** `2500320100900`  
+**Admission Number:** `2025B01011051`  
+**Email Address:** `rashmi.25b01011051@abes.ac.in`  
+**GitHub Repository:** `https://github.com/rashmi604/-Personal-Expense-Tracker`  
+**Live Deployed Dashboard:** `https://rashmi604.github.io/-Personal-Expense-Tracker/`
 
 ---
 
