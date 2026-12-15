@@ -2,9 +2,9 @@
 -- File: queries.sql
 -- Author: Rashmi Rajput (@rashmi604)
 -- Project: Personal Expense Tracker and Budget Dashboard
--- Description: Eight analytical Oracle SQL queries for KPI reporting, income
+-- Description: Ten analytical Oracle SQL queries for KPI reporting, income
 --              mix, category ranking, category budget caps, monthly status,
---              LAG() MoM trends, and cumulative cashflow balance.
+--              LAG() MoM trends, payment channels, refunds/month-end, and cashflow.
 -- ============================================================================
 
 SET DEFINE OFF;
@@ -135,9 +135,52 @@ SELECT
     TRANSACTION_ID,
     TRANSACTION_TYPE,
     CATEGORY,
+    PAYMENT_MODE,
+    IS_REFUND,
     AMOUNT,
     SUM(CASE WHEN TRANSACTION_TYPE = 'Income' THEN AMOUNT ELSE -AMOUNT END)
         OVER (ORDER BY TX_DATE, TRANSACTION_ID ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
         AS RUNNING_NET_BALANCE
 FROM EXPENSES
+ORDER BY TX_DATE, TRANSACTION_ID;
+
+-- ----------------------------------------------------------------------------
+-- 9. Payment Mode Spend & Share Breakdown
+-- Analyzes outflow and inflow volume across UPI, Credit Card, Debit Card, Bank Transfer, and Cash.
+-- ----------------------------------------------------------------------------
+SELECT
+    PAYMENT_MODE,
+    COUNT(*) AS TX_COUNT,
+    NVL(SUM(CASE WHEN TRANSACTION_TYPE = 'Expense' THEN AMOUNT ELSE 0 END), 0) AS TOTAL_EXPENSE_OUTFLOW,
+    NVL(SUM(CASE WHEN TRANSACTION_TYPE = 'Income' THEN AMOUNT ELSE 0 END), 0) AS TOTAL_INFLOW,
+    ROUND(
+        (NVL(SUM(CASE WHEN TRANSACTION_TYPE = 'Expense' THEN AMOUNT ELSE 0 END), 0)
+        / NULLIF(SUM(NVL(SUM(CASE WHEN TRANSACTION_TYPE = 'Expense' THEN AMOUNT ELSE 0 END), 0)) OVER (), 0)) * 100,
+        2
+    ) AS EXPENSE_SHARE_PCT
+FROM EXPENSES
+GROUP BY PAYMENT_MODE
+ORDER BY TOTAL_EXPENSE_OUTFLOW DESC;
+
+-- ----------------------------------------------------------------------------
+-- 10. Refund Entries & Month-End Boundary Audit (Row 10 Edge-Case Check)
+-- Uses Oracle LAST_DAY(TX_DATE) = TX_DATE to isolate valid 30/31 boundary rows alongside IS_REFUND = 1.
+-- ----------------------------------------------------------------------------
+SELECT
+    TRANSACTION_ID,
+    TX_DATE,
+    BUDGET_MONTH,
+    TRANSACTION_TYPE,
+    CATEGORY,
+    PAYMENT_MODE,
+    DESCRIPTION,
+    AMOUNT,
+    IS_REFUND,
+    CASE
+        WHEN IS_REFUND = 1 THEN 'Refund Entry'
+        ELSE 'Month-End Boundary'
+    END AS AUDIT_TAG
+FROM EXPENSES
+WHERE IS_REFUND = 1
+   OR TX_DATE = LAST_DAY(TX_DATE)
 ORDER BY TX_DATE, TRANSACTION_ID;

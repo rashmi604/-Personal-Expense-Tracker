@@ -1,114 +1,125 @@
 // ============================================================================
-// FinPulse Power BI DAX Measures - Rashmi Rajput (@rashmi604)
-// Fact Table: cleaned_transactions
-// Relationships:
-//   budget_targets[budget_month] (1) -> cleaned_transactions[year_month] (*)
-//   category_budgets[category]   (1) -> cleaned_transactions[category]   (*)
+// FinPulse Power BI Star-Schema DAX Measures (P12) — Rashmi Rajput (2500320100900)
+// Star Schema Relationships (1 : * Single Direction):
+//   dim_date[date_key]               -> fact_transactions[date_key]
+//   dim_category[category_id]        -> fact_transactions[category_id]
+//   dim_budget[year_month]           -> fact_transactions[year_month]
+//   dim_payment_mode[payment_mode_id]-> fact_transactions[payment_mode_id]
 // ============================================================================
 
+// 1. Sums all valid cash inflow amounts including credited refunds (Expected: INR 3,87,250.00).
 Total Income =
 CALCULATE(
-    SUM(cleaned_transactions[amount]),
-    cleaned_transactions[type] = "Income"
+    SUM(fact_transactions[amount]),
+    fact_transactions[type] = "Income"
 )
 
+// 2. Sums all valid expense outflows in the active filter context (Expected: INR 2,26,400.00).
 Total Expenses =
 CALCULATE(
-    SUM(cleaned_transactions[amount]),
-    cleaned_transactions[type] = "Expense"
+    SUM(fact_transactions[amount]),
+    fact_transactions[type] = "Expense"
 )
 
-Total Savings =
+// 3. Computes net surplus remaining after deducting total expenses from total income (Expected: INR 1,60,850.00).
+Net Savings =
 [Total Income] - [Total Expenses]
 
+// 4. Expresses net savings as a safe percentage of total income using DIVIDE (Expected: 41.54%).
 Savings Rate % =
-DIVIDE([Total Savings], [Total Income], 0)
+DIVIDE([Net Savings], [Total Income], 0)
 
-Expense Transaction Count =
+// 5. Credits only rows tagged is_refund = 1 so refunds can be audited separately (Expected: INR 2,650.00).
+Refunds Credited =
 CALCULATE(
-    COUNTROWS(cleaned_transactions),
-    cleaned_transactions[type] = "Expense"
+    SUM(fact_transactions[amount]),
+    fact_transactions[is_refund] = 1
 )
 
+// 6. Counts individual expense outflow entries within the active selection (Expected: 79).
+Expense Tx Count =
+CALCULATE(
+    COUNTROWS(fact_transactions),
+    fact_transactions[type] = "Expense"
+)
+
+// 7. Calculates average transaction ticket size per expense outflow (Expected: INR 2,865.82).
 Average Expense Ticket =
-DIVIDE([Total Expenses], [Expense Transaction Count], 0)
+DIVIDE([Total Expenses], [Expense Tx Count], 0)
 
-Monthly Budget =
-AVERAGE(budget_targets[budget_limit])
-
-Budget Variance =
+// 8. Computes the allocated period budget ceiling across selected months in dim_budget (Expected: INR 2,40,000.00).
+Period Budget Target =
 SUMX(
-    VALUES(budget_targets[budget_month]),
-    CALCULATE(MAX(budget_targets[budget_limit]))
-) - [Total Expenses]
-
-Budget Utilization % =
-DIVIDE(
-    [Total Expenses],
-    SUMX(
-        VALUES(budget_targets[budget_month]),
-        CALCULATE(MAX(budget_targets[budget_limit]))
-    ),
-    0
+    VALUES(dim_budget[year_month]),
+    CALCULATE(MAX(dim_budget[budget_limit]))
 )
 
+// 9. Computes remaining headroom or budget deficit as Period Budget Target minus Total Expenses (Expected: +INR 13,600.00).
+Budget Variance =
+[Period Budget Target] - [Total Expenses]
+
+// 10. Measures total expenses relative to the active period budget ceiling (Expected: 94.33%).
+Budget Utilization % =
+DIVIDE([Total Expenses], [Period Budget Target], 0)
+
+// 11. Evaluates the three-tier threshold badge: Exceeded (>100%), Near Limit (80-100%), or Within Budget.
 Budget Status =
-VAR PeriodBudget =
-    SUMX(
-        VALUES(budget_targets[budget_month]),
-        CALCULATE(MAX(budget_targets[budget_limit]))
-    )
-VAR Ratio = DIVIDE([Total Expenses], PeriodBudget, 0)
+VAR Util = [Budget Utilization %]
 RETURN
 IF(
-    [Total Expenses] > PeriodBudget,
+    [Total Expenses] > [Period Budget Target],
     "Exceeded",
-    IF(Ratio >= 0.80, "Near Limit", "Within Budget")
+    IF(Util >= 0.80, "Near Limit", "Within Budget")
 )
 
+// 12. Accumulates net savings chronologically across dim_date up to the active calendar period.
 Cumulative Net Savings =
-VAR CurrentMonth = MAX(budget_targets[budget_month])
+VAR MaxDate = MAX(dim_date[date])
 RETURN
 CALCULATE(
-    [Total Savings],
+    [Net Savings],
     FILTER(
-        ALL(budget_targets),
-        budget_targets[budget_month] <= CurrentMonth
+        ALL(dim_date),
+        dim_date[date] <= MaxDate
     )
 )
 
-Category Budget Cap =
-VAR ActiveMonths = DISTINCTCOUNT(budget_targets[budget_month])
+// 13. Scales each expense category monthly cap by the number of selected months (e.g., 6 months = INR 27,000 for Shopping).
+Category Period Cap =
+VAR ActiveMonths = DISTINCTCOUNT(dim_budget[year_month])
 RETURN
 SUMX(
-    VALUES(category_budgets[category]),
-    CALCULATE(MAX(category_budgets[monthly_limit])) * ActiveMonths
+    FILTER(VALUES(dim_category[category]), RELATED(dim_category[category_type]) = "Expense"),
+    CALCULATE(MAX(dim_category[monthly_budget_cap])) * ActiveMonths
 )
 
-Category Budget Variance =
-[Category Budget Cap] - [Total Expenses]
+// 14. Measures variance against category caps; negative values isolate overruns such as Shopping (-INR 3,900.00).
+Category Cap Variance =
+[Category Period Cap] - [Total Expenses]
 
+// 15. Computes month-over-month expense change using the prior month present in dim_budget.
 MoM Expense Growth % =
-VAR CurrentMonth = MAX(budget_targets[budget_month])
+VAR CurrentMonth = MAX(dim_budget[year_month])
 VAR PrevMonth =
     CALCULATE(
-        MAX(budget_targets[budget_month]),
-        FILTER(
-            ALL(budget_targets),
-            budget_targets[budget_month] < CurrentMonth
-        )
+        MAX(dim_budget[year_month]),
+        FILTER(ALL(dim_budget), dim_budget[year_month] < CurrentMonth)
     )
-VAR PrevExpenses =
+VAR PrevExp =
     CALCULATE(
         [Total Expenses],
-        FILTER(
-            ALL(budget_targets),
-            budget_targets[budget_month] = PrevMonth
-        )
+        FILTER(ALL(dim_budget), dim_budget[year_month] = PrevMonth)
     )
 RETURN
 IF(
-    ISBLANK(PrevMonth),
+    ISBLANK(PrevMonth) || PrevExp = 0,
     0,
-    DIVIDE([Total Expenses] - PrevExpenses, PrevExpenses, 0)
+    DIVIDE([Total Expenses] - PrevExp, PrevExp, 0)
+)
+
+// 16. Audits total spending falling strictly on calendar month-end boundary dates (is_month_end = 1).
+Month-End Spend =
+CALCULATE(
+    [Total Expenses],
+    dim_date[is_month_end] = 1
 )

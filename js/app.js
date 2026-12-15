@@ -2,11 +2,11 @@
   "use strict";
 
   const STORAGE_KEYS = {
-    transactions: "finpulse_transactions_v2",
-    budget: "finpulse_monthly_budget_v2",
-    categoryBudgets: "finpulse_category_budgets_v2",
-    savingsGoal: "finpulse_savings_goal_v2",
-    theme: "finpulse_theme_v2"
+    transactions: "finpulse_transactions_v3",
+    budget: "finpulse_monthly_budget_v3",
+    categoryBudgets: "finpulse_category_budgets_v3",
+    savingsGoal: "finpulse_savings_goal_v3",
+    theme: "finpulse_theme_v3"
   };
 
   const defaults = window.EXPENSE_TRACKER_DEFAULTS;
@@ -45,7 +45,7 @@
     sortDir: "desc",
     pageSize: 12,
     currentPage: 1,
-    lastImportSummary: "90 canonical records loaded"
+    lastImportSummary: "96 canonical records loaded"
   };
 
   const els = {
@@ -804,7 +804,7 @@
       const tdType = document.createElement("td");
       const badge = document.createElement("span");
       badge.className = tx.type === "Income" ? "badge-income" : "badge-expense";
-      badge.textContent = tx.type;
+      badge.textContent = tx.isRefund === 1 ? "Income (Refund)" : tx.type;
       tdType.appendChild(badge);
 
       const tdAmt = document.createElement("td");
@@ -1208,6 +1208,8 @@
     const idxDate = headers.indexOf("date");
     const idxType = headers.indexOf("type");
     const idxCategory = headers.indexOf("category");
+    const idxPaymentMode = headers.indexOf("payment_mode");
+    const idxIsRefund = headers.indexOf("is_refund");
     const idxDescription = headers.indexOf("description");
     const idxAmount = headers.indexOf("amount");
 
@@ -1244,15 +1246,23 @@
 
       const rawType = String(cols[idxType] || "").trim().toLowerCase();
       let type = "Expense";
-      if (rawType === "income") type = "Income";
-      else if (rawType !== "expense") {
+      let isRefund = idxIsRefund !== -1 && Number(cols[idxIsRefund]) === 1 ? 1 : 0;
+      if (rawType === "refund") {
+        type = "Income";
+        isRefund = 1;
+      } else if (rawType === "income" || rawType === "credit") {
+        type = "Income";
+      } else if (rawType !== "expense") {
         const guess = inferCategory(description, "Expense");
         type = defaults.categories.Income.includes(guess) ? "Income" : "Expense";
       }
 
       const rawCat = idxCategory !== -1 ? cols[idxCategory] : "";
       if (!String(rawCat || "").trim()) imputed += 1;
-      const category = normalizeCategory(rawCat, description, type);
+      const category = isRefund === 1 ? "Other Income" : normalizeCategory(rawCat, description, type);
+      const paymentMode = idxPaymentMode !== -1 && String(cols[idxPaymentMode] || "").trim()
+        ? String(cols[idxPaymentMode]).trim()
+        : (type === "Income" ? "Bank Transfer" : "UPI");
 
       let txId = idxId !== -1 ? (cols[idxId] || "").trim() : "";
       if (!txId) {
@@ -1270,7 +1280,7 @@
 
       existingIds.add(txId);
       existingKeys.add(compositeKey);
-      state.transactions.push({ id: txId, date: dateStr, type, category, description, amount: roundedAmt });
+      state.transactions.push({ id: txId, date: dateStr, type, category, paymentMode, isRefund, description, amount: roundedAmt });
       added += 1;
     }
 
@@ -1303,7 +1313,7 @@
   }
 
   function exportCsv(rows, filename) {
-    const header = ["transaction_id", "date", "type", "category", "description", "amount"];
+    const header = ["transaction_id", "date", "type", "category", "payment_mode", "is_refund", "description", "amount"];
     const sorted = [...rows].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
     const lines = [header.join(",")];
     sorted.forEach((tx) => {
@@ -1312,6 +1322,8 @@
         escapeCsvField(tx.date),
         escapeCsvField(tx.type),
         escapeCsvField(tx.category),
+        escapeCsvField(tx.paymentMode || "UPI"),
+        escapeCsvField(tx.isRefund ? 1 : 0),
         escapeCsvField(tx.description),
         escapeCsvField(tx.amount)
       ].join(","));
@@ -1507,7 +1519,7 @@
       state.categoryFilter = "all";
       state.searchQuery = "";
       state.currentPage = 1;
-      state.lastImportSummary = "90 canonical records restored";
+      state.lastImportSummary = "96 canonical records restored";
       els.typeFilter.value = "all";
       els.searchInput.value = "";
       saveTransactions();
@@ -1515,7 +1527,7 @@
       saveCategoryBudgets();
       saveSavingsGoal();
       renderAll();
-      showToast("Restored 90 canonical sample transactions & default caps.");
+      showToast("Restored 96 canonical sample transactions & default caps.");
     });
 
     els.clearAllBtn.addEventListener("click", () => {

@@ -1,0 +1,7 @@
+year_month,month_name,total_income,total_expenses,net_savings,savings_rate_pct,budget_limit,budget_variance,utilization_pct,budget_status
+2026-07,Jul 2026,60500.0,31950.0,28550.0,47.19,40000.0,8050.0,79.88,Within Budget
+2026-08,Aug 2026,64450.0,35500.0,28950.0,44.92,40000.0,4500.0,88.75,Near Limit
+2026-09,Sep 2026,58100.0,31950.0,26150.0,45.01,40000.0,8050.0,79.88,Within Budget
+2026-10,Oct 2026,71500.0,44450.0,27050.0,37.83,40000.0,-4450.0,111.13,Exceeded
+2026-11,Nov 2026,64200.0,38050.0,26150.0,40.73,40000.0,1950.0,95.13,Near Limit
+2026-12,Dec 2026,68500.0,44500.0,24000.0,35.04,40000.0,-4500.0,111.25,Exceeded

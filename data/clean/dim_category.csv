@@ -1,0 +1,13 @@
+category_id,category,category_type,monthly_budget_cap
+1,Housing & Rent,Expense,13500.0
+2,Food & Dining,Expense,7000.0
+3,Utilities & Bills,Expense,4000.0
+4,Transportation,Expense,3500.0
+5,Shopping,Expense,4500.0
+6,Education,Expense,3000.0
+7,Healthcare,Expense,2000.0
+8,Entertainment,Expense,2500.0
+9,Salary,Income,0.0
+10,Freelance,Income,0.0
+11,Investment,Income,0.0
+12,Other Income,Income,0.0

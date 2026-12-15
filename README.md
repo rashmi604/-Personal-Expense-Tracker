@@ -1,167 +1,124 @@
-# FinPulse — Personal Expense Tracker and Budget Analytics Dashboard
+# FinPulse — Personal Expense Tracker & Budget Dashboard
 
-**Live Deployed Dashboard:** [https://rashmi604.github.io/-Personal-Expense-Tracker/](https://rashmi604.github.io/-Personal-Expense-Tracker/)  
-**GitHub Repository:** [https://github.com/rashmi604/-Personal-Expense-Tracker](https://github.com/rashmi604/-Personal-Expense-Tracker)  
-**Formal PDF Report (22 Pages):** [docs/FinPulse_Project_Report_Rashmi_Rajput.pdf](./docs/FinPulse_Project_Report_Rashmi_Rajput.pdf)  
-**Author:** Rashmi Rajput (`Roll No: 2500320100900` | `Admission No: 2025B01011051` | `rashmi.25b01011051@abes.ac.in`)
+[![Live Dashboard](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0D9488?style=for-the-badge)](https://rashmi604.github.io/-Personal-Expense-Tracker/)
+[![Repository](https://img.shields.io/badge/GitHub-Repository-4F46E5?style=for-the-badge)](https://github.com/rashmi604/-Personal-Expense-Tracker)
+[![Pipeline Tests](https://img.shields.io/badge/Pipeline%20Tests-10%2F10%20PASS-16A34A?style=for-the-badge)](reports/test_results.csv)
 
-An end-to-end **College Data Analytics & Visualization Project** uniting a live GitHub Pages interactive web dashboard, an automated Python & Pandas ETL + statistical scoring pipeline, an Oracle SQL & PL/SQL relational database with automated alert triggers, a 14-test verification suite, and a Power BI Desktop star-schema report package.
-
----
-
-## 1. Project Overview
-
-Personal financial control depends on capturing daily cash inflows and expenses accurately, tracking spending against both overall monthly limits and category-level caps, cleaning messy transaction exports, and synthesizing trends into executive KPIs. **FinPulse** connects four synchronized analytics layers around a canonical 6-month financial dataset (**July 2026 – December 2026**, `90` cleaned transactions).
-
-## 2. Key Improvements & Architectural Highlights
-
-- **Distinct Multi-View Executive UI (`index.html`, `css/styles.css`, `js/`):**
-  - Sidebar workspace architecture with **Overview**, **Transactions Ledger**, **Budgets & Goals**, and **Data Lab & IQR** tabs plus **Light / Dark Theme** toggle.
-  - **5 KPI Cards** (Income, Expenses, Net Savings + Rate, Monthly Budget Status, Financial Health Score & 3M Forecast).
-  - **Smart Budget Banner** distinguishing multi-month period status (`All Months`) from single-month utilization (`Within Budget`, `Near Limit >= 80%`, `Exceeded > 100%`).
-  - **4 Custom HTML5 Canvas Charts + Category Bullet Bars** (`Income vs. Expenses & Budget`, `Cumulative Savings Trajectory`, clickable `Category Spend Donut`, `Financial Health Gauge`) with XSS-safe DOM hover tooltips.
-  - Full **Add / Edit Transaction Modal**, Delete & Clear All with **Undo** toast, sortable/paginated ledger, **Per-Category Monthly Caps**, **Savings Goal Tracker**, flexible CSV importer (`YYYY-MM-DD`, `DD/MM/YYYY`, `DD-MM-YYYY`), and JSON/CSV/Print exports.
-- **Upgraded Python ETL & Analytics (`data_cleaning.py`, `expense_analysis.py`):**
-  - Cleans `100` raw rows (`data/raw_transactions.csv`) into `90` verified records: drops `4` invalid rows (`1` bad date, `3` invalid/non-positive amounts), coerces `1` non-standard type (`Credit`), removes `6` duplicates (`3` ID + `3` composite signature), imputes `3` missing categories, and generates `2` deterministic fallback IDs (`TX-AUTO-0001`, `TX-AUTO-0002`).
-  - Computes **Tukey 1.5x IQR Outliers**, **Financial Health Score (`0–100`)**, **3-Month Weighted Moving Average Forecast**, **Income Source Breakdown**, and **Category Budget Compliance**, exporting `7` CSVs, `analysis_summary.json`, and `docs/data_quality_report.md`.
-- **Oracle SQL & PL/SQL Layer (`database/`):**
-  - Normalized tables: `BUDGET`, `CATEGORY_BUDGET`, `EXPENSES`, and `BUDGET_ALERTS_LOG` with `SEQ_BUDGET_ALERT_ID`.
-  - Two reporting views (`V_MONTHLY_BUDGET_SUMMARY`, `V_CATEGORY_BUDGET_SUMMARY`), statement-level `TRG_AUDIT_EXPENSE_MUTATION` trigger (preventing `ORA-04091`), `8` analytic SQL queries (`OVER()`, `DENSE_RANK()`, `LAG()`, running cashflow `SUM() OVER`), and PL/SQL procedure `check_monthly_budget`.
-- **Power BI Star-Schema Kit (`powerbi/`):**
-  - `budget_targets` (`1:*`) and `category_budgets` (`1:*`) connected to `cleaned_transactions`, `14` DAX measures (`dax_measures.dax`), Power Query M ingestion templates (`power_query_setup.m`), Indigo & Teal JSON theme (`theme.json`), and complete build guide (`powerbi_dashboard_guide.md`).
+**B.Tech 2nd-Year Data Analytics Capstone (Project No. 9 · Domain: Banking and Finance)**  
+**Author:** Rashmi Rajput | **Roll No:** `2500320100900` | **Admission No:** `2025B01011051` | **Email:** `rashmi.25b01011051@abes.ac.in`
 
 ---
 
-## 3. Technologies Used
-
-| Layer | Technologies |
-| :--- | :--- |
-| **Frontend & Visualization** | HTML5, CSS3 (Grid/Flexbox, Dark/Light CSS Variables, Print CSS), Vanilla JS (ES6+), HTML5 Canvas, `localStorage` |
-| **Python ETL & Testing** | Python 3, Pandas (`>=2.0.0`), `unittest`, `sqlite3`, JSON |
-| **Database** | Oracle SQL, Oracle PL/SQL (`DBMS_OUTPUT`, Triggers, Sequences), Analytic Window Functions |
-| **Business Intelligence** | Microsoft Power BI Desktop, DAX (14 measures), Power Query (M), Custom JSON Theme |
-| **Version Control** | Git & GitHub |
+## 1. Problem Statement
+Individuals tracking daily personal inflows and expenditures in manual spreadsheets frequently suffer from uncategorised transactions, refund accounting errors, month-end boundary date mismatches, and duplicate entries that distort true monthly cashflow. Because flat monthly spending limits lack category-level visibility and automated threshold alerts, overspending in discretionary categories is typically discovered only after monthly savings targets are missed. This project delivers a unified, reproducible analytics pipeline connecting Python data cleaning, relational Oracle and SQLite databases with automated PL/SQL budget alerts, interactive Streamlit/web dashboards, Excel cross-checks, and Power BI visual reporting over one reconciled dataset.
 
 ---
 
-## 4. Repository Structure
+## 2. Key Results (`2026-07` to `2026-12` Verified Figures)
+| Metric | Verified Result | Audit / Insight |
+| :--- | :--- | :--- |
+| **Data Audit (Zero Silent Drops)** | **`108` Raw -> `96` Clean + `12` Quarantined** | Logged via `13` transformation rules in [`data_quality_log.csv`](data/clean/data_quality_log.csv) |
+| **Total Income** | **`₹3,87,250.00`** (`17` inflows) | Led by Salary (`83.67%`) + Freelance (`9.30%`) + `₹2,650.00` Refunds |
+| **Total Expenses** | **`₹2,26,400.00`** (`79` outflows) | Avg ticket `₹2,865.82`; Housing & Rent = `35.78%` (`₹81,000.00`) |
+| **Net Savings & Rate** | **`₹1,60,850.00` (`41.54%`)** | Exceeds `20%` benchmark across every month (`35.04%`–`47.19%`) |
+| **Monthly Budget Compliance** | **`94.33%` Period Used (`₹40k/mo`)** | **2 Exceeded (`2026-10` ₹44,450, `2026-12` ₹44,500)**, 2 Near Limit, 2 Within |
+| **Discretionary Overrun Driver** | **`Shopping`: `₹30,900` vs `₹27,000` Cap** | **`114.44%`** utilization; Pearson **`r = 0.9891`** with monthly total spend |
+| **Payment Channel Mix** | **Bank `₹81,000` · UPI `₹67,450` (36 tx)** | Credit Card `₹56,700` (21 tx), Debit Card `₹16,700`, Cash `₹4,550` |
+| **Financial Health & Forecast** | **`90.69 / 100 (Grade A+)`** | 3-month WMA forecasts **`₹42,555.00`** for Jan 2027 (`Stable`) |
+| **Edge-Case & Parity Tests** | **`10 / 10 PASSED`** | Uncategorised imputed, 2 refunds tagged, 6 month-ends verified, Python == SQL |
 
+---
+
+## 3. Folder Structure
 ```text
 Personal_Expense_Tracker/
-├── index.html                          # FinPulse multi-view dashboard UI
-├── css/
-│   └── styles.css                      # Indigo/Teal Light & Dark responsive theme
-├── js/
-│   ├── sample-data.js                  # Canonical 90-transaction dataset & category caps
-│   ├── charts.js                       # Zero-dependency Canvas charts (Bar, Trend, Donut, Gauge)
-│   └── app.js                          # CRUD modal, sorting, pagination, IQR lab, CSV/JSON & Undo
+├── app/
+│   └── streamlit_app.py                  # Interactive Streamlit dashboard (4 KPIs, 3 charts, filters)
+├── css/ & js/ & index.html               # Live GitHub Pages FinPulse 4-view SPA web dashboard
 ├── data/
-│   └── raw_transactions.csv            # 100-row raw CSV with 10 intentional dirty test cases
-├── data_cleaning.py                    # Pandas multi-format date, currency, imputation & dedup module
-├── expense_analysis.py                 # KPI, health score, forecast, IQR audit & Power BI exporter
-├── requirements.txt                    # Python dependencies
-├── database/
-│   ├── schema.sql                      # BUDGET, CATEGORY_BUDGET, EXPENSES, ALERTS_LOG, Views & Trigger
-│   ├── sample_data.sql                 # SET DEFINE OFF; 6 months, 8 category caps, 90 transactions
-│   ├── queries.sql                     # 8 analytical queries (DENSE_RANK, LAG, Running Cashflow)
-│   ├── budget_check.sql                # PL/SQL procedure check_monthly_budget + category audit
-│   └── run_all.sql                     # Master SQL*Plus / SQL Developer (F5) script
-├── powerbi/
-│   ├── cleaned_transactions.csv        # Exported fact table (90 rows)
-│   ├── budget_targets.csv              # Monthly budget dimension (6 rows)
-│   ├── category_budgets.csv            # Category budget cap dimension (8 rows)
-│   ├── monthly_summary.csv             # Monthly KPIs, cumulative savings & 3-tier status
-│   ├── category_summary.csv            # Category totals, median, share & cap compliance
-│   ├── income_summary.csv              # Income stream breakdown
-│   ├── monthly_category_breakdown.csv  # Month x category pivot table
-│   ├── analysis_summary.json           # JSON export of KPIs, IQR audit, score & forecast
-│   ├── dax_measures.dax                # 14 reusable Power BI DAX measures
-│   ├── power_query_setup.m             # Power Query M scripts for star-schema import
-│   ├── theme.json                      # Indigo & Teal Power BI visual theme
-│   └── powerbi_dashboard_guide.md      # Power BI Desktop build & verification guide
-├── tests/
-│   ├── __init__.py
-│   └── test_project.py                 # 14 automated unit, cross-layer, SQLite & BI artifact tests
+│   ├── raw/                              # Fixed-seed (seed=42) messy CSV inputs (108 tx rows)
+│   ├── clean/                            # Star Schema CSVs (fact + 4 dims) + data_quality_log.csv + rejected_rows.csv
+│   └── expense_tracker.db                # Rebuilt SQLite star-schema relational database
+├── database/                             # Oracle 19c/21c schema, queries, PL/SQL trigger & procedure
 ├── docs/
-│   ├── project_report.md               # Formal academic report + 90-second viva script
-│   ├── data_quality_report.md          # Auto-generated ETL cleaning & Tukey IQR audit report
-│   └── screenshots/                    # Verified live browser screenshots of FinPulse
-├── FINAL_SUBMISSION_CHECKLIST.md       # Submission QA & execution checklist
-├── .gitignore
-└── README.md
+│   ├── SRS_Personal_Expense_Tracker.md   # Separate SRS (with .pdf & GitHub link per HCL requirement)
+│   ├── project_definition.md             # Problem statement, 4 objectives, 6 business questions (P1)
+│   ├── synopsis.md                       # 1-page project synopsis & 6-week plan (P2)
+│   ├── data_dictionary.md & .csv         # Excel-pasteable Star Schema Data Dictionary (P5)
+│   ├── excel_guide.md & viva_guide.md    # Power Query/Pivot guide (P14) & Viva 10 Q&As (P18)
+│   ├── demo_video_guide.md               # 2-minute walkthrough script
+│   ├── project_report.md                 # Formal P17 report (also PDF in docs/ & root)
+│   ├── diagrams/                         # star_schema_er.drawio & star_schema_er.png
+│   └── screenshots/                      # Live Chrome renders of all 4 web views
+├── excel/
+│   └── Personal_Expense_Tracker.xlsx     # 8-sheet Excel workbook with dynamic SUMIFS cross-checks
+├── notebooks/
+│   └── expense_analysis.ipynb            # Executed Jupyter notebook (markdown before every code cell)
+├── powerbi/                              # Star-schema CSVs, 16 DAX measures, M script, 3-page guide
+├── reports/
+│   ├── kpis.json                         # Machine-readable verified KPI snapshot
+│   ├── chart_1..4_*.png                  # 4 high-DPI Matplotlib analytical charts
+│   ├── sql_q1..q7_*.csv                  # CSV exports from all 7 SQLite star-schema queries
+│   └── test_results.csv                  # Automated P15 pipeline test output (10/10 PASS)
+├── sql/
+│   ├── schema.sql & queries.sql          # SQLite Star Schema DDL (PK/FK/CHECK) & 7 queries (LAG, CASE)
+├── src/
+│   ├── generate_data.py                  # Seed=42 synthetic generator (P4)
+│   ├── clean_data.py                     # Zero-silent-drop cleaner + data_quality_log.csv (P6)
+│   ├── run_sql.py                        # SQLite loader & CSV exporter (P8)
+│   └── analyze_kpis.py                   # KPI/IQR/WMA engine + chart generator + asset sync (P9)
+├── tests/
+│   └── test_pipeline.py                  # Automated 10-case parity & edge-case suite (P15)
+├── FINAL_SUBMISSION_CHECKLIST.md         # P20 evaluator compliance audit
+└── requirements.txt
 ```
 
 ---
 
-## 5. Setup & Execution
-
-### 1. Clone & Install Python Dependencies
-```bash
-git clone https://github.com/rashmi604/-Personal-Expense-Tracker.git
-cd -Personal-Expense-Tracker
-pip install -r requirements.txt
-```
-
-### 2. Launch the Web Dashboard
-Visit the live GitHub Pages deployment at [`https://rashmi604.github.io/-Personal-Expense-Tracker/`](https://rashmi604.github.io/-Personal-Expense-Tracker/), open `index.html` locally in a modern browser, or start a local static server:
-```bash
-python -m http.server 8000
-```
-Visit `http://localhost:8000`.
-
-### 3. Run the Python ETL & Analytics Pipeline
-```bash
-python expense_analysis.py
-```
-
-### 4. Run the Automated Test Suite (`14` Tests)
-```bash
-python -m unittest discover -s tests -v
-```
-
-### 5. Run Oracle SQL & PL/SQL Scripts
-From the repository root inside Oracle SQL Developer (press **F5**) or SQL*Plus:
-```sql
-@database/run_all.sql
-```
-
-### 6. Open / Build Power BI Report
-Follow [`powerbi/powerbi_dashboard_guide.md`](./powerbi/powerbi_dashboard_guide.md) to connect the exported CSVs, apply `powerbi/theme.json`, paste the 14 measures from `powerbi/dax_measures.dax`, and save `powerbi/Personal_Expense_Tracker.pbix`.
+## 4. How to Run in 5 Steps
+1. **Install Dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. **Generate Raw Data & Run Auditable Cleaning (`P4` & `P6`):**
+   ```bash
+   python src/generate_data.py
+   python src/clean_data.py
+   ```
+3. **Build SQLite Star Schema & Execute Analytics (`P8` & `P9`):**
+   ```bash
+   python src/run_sql.py
+   python src/analyze_kpis.py
+   ```
+4. **Verify Data Quality, Parity & Edge Cases (`P15`):**
+   ```bash
+   python tests/test_pipeline.py
+   ```
+5. **Launch Interactive Dashboards (`P10` & `P11`):**
+   ```bash
+   streamlit run app/streamlit_app.py
+   # Or open notebooks/expense_analysis.ipynb in Jupyter / open index.html in browser
+   ```
 
 ---
 
-## 6. Verified Analytical Results (`2026-07` to `2026-12`)
-
-Across the `90` cleaned transactions with a monthly budget of **₹40,000.00** (sum of the 8 category caps):
-
-- **Total Income:** `₹3,84,600.00` (`15` entries — Salary `84.24%`, Freelance `9.36%`, Other Income `3.41%`, Investment `2.99%`)
-- **Total Expenses:** `₹2,23,800.00` (`75` entries — average ticket `₹2,984.00`)
-- **Total Savings:** `₹1,60,800.00` (**41.81%** savings rate)
-- **Financial Health Score:** **90.98 / 100** (Grade `A+`)
-- **Next-Month Expense Forecast (3M WMA):** `₹42,055.00` (`Stable` trend)
-- **Monthly Budget Compliance:**
-  - **Within Budget (< 80%):** `2026-07` (`₹31,350.00`), `2026-09` (`₹31,550.00`)
-  - **Near Limit (80%–100%):** `2026-08` (`₹35,500.00`), `2026-11` (`₹37,600.00`)
-  - **Exceeded (> 100%):** `2026-10` (`₹43,750.00`, over by `₹3,750.00`), `2026-12` (`₹44,050.00`, over by `₹4,050.00`)
-- **Category Cap Overrun:** `Shopping` spent `₹30,900.00` against its 6-month cap of `₹27,000.00` (`114.44%`, driven by festive & year-end purchases flagged as upper-tail outliers above the Tukey IQR fence of `₹5,162.50`).
+## 5. Data Source & Assumptions
+- **Data Source:** Deterministic synthetic household ledger (`SEED = 42` in `src/generate_data.py`) engineered around `ABES_2ndYearBTechDataAnalystProjectList.xlsx` Project No. 9 (`Personal Expense Tracker and Budget Dashboard`, Banking & Finance), injecting realistic defects plus verified edge cases (`uncategorised expenses`, `refund entries`, `month-end boundary dates`).
+- **Assumptions:**
+  1. All amounts are denominated in INR (`₹`) and enforced strictly `> 0` in the clean fact table; negative/zero amounts (`TX-9903`, `TX-9905`) are quarantined to `rejected_rows.csv`.
+  2. Verified refund credits (`TX-2026` ₹1,450, `TX-2061` ₹1,200) are coerced to `type = "Income"`, `category = "Other Income"`, and tagged `is_refund = 1`.
+  3. Monthly budget ceiling is `₹40,000.00/month` (`₹2,40,000.00` over 6 months), matching the sum of the 8 expense category monthly caps.
+  4. Three-tier compliance thresholds: `Within Budget` (`< 80%`), `Near Limit` (`80%–100%`), `Exceeded` (`> 100%`).
+  5. Next-month spending forecast (`₹42,555.00`) uses a 3-month weighted moving average (`0.2, 0.3, 0.5`).
 
 ---
 
-## 7. Dashboard Previews
-
-### Executive Financial Overview
-![FinPulse Dashboard Overview](docs/screenshots/dashboard_overview.png)
-
-### Transaction Ledger & Filters
-![FinPulse Transaction Ledger](docs/screenshots/dashboard_transactions.png)
-
-### Budgets, Category Caps & Goals
-![FinPulse Budgets and Goals](docs/screenshots/dashboard_budgets.png)
-
-### Data Quality Lab & Tukey IQR Outlier Inspector
-![FinPulse Data Lab](docs/screenshots/dashboard_datalab.png)
+## 6. AI Usage Transparency
+AI assistance was used responsibly to scaffold project documentation (`SRS`, `Synopsis`, `Data Dictionary`, `Viva Guide`), generate deterministic ETL test skeletons, and format HTML/PDF/PPTX presentation layouts; all synthetic parameters, SQL constraints, cleaning logic, DAX formulas, chart designs, and numerical assertions were verified directly by script execution (`tests/test_pipeline.py`: `10/10 PASSED`) and visual inspection.
 
 ---
 
-**Author:** Rashmi Rajput (`Roll No: 2500320100900` | `Admission No: 2025B01011051` | `rashmi.25b01011051@abes.ac.in`)  
-**GitHub:** [https://github.com/rashmi604/-Personal-Expense-Tracker](https://github.com/rashmi604/-Personal-Expense-Tracker) | **Live App:** [https://rashmi604.github.io/-Personal-Expense-Tracker/](https://rashmi604.github.io/-Personal-Expense-Tracker/)
+## 7. Live Demo & Repository Links
+- **Live Interactive Dashboard (GitHub Pages):** [https://rashmi604.github.io/-Personal-Expense-Tracker/](https://rashmi604.github.io/-Personal-Expense-Tracker/)
+- **Source Repository (GitHub):** [https://github.com/rashmi604/-Personal-Expense-Tracker](https://github.com/rashmi604/-Personal-Expense-Tracker)
+- **Key Documents:** [SRS PDF](docs/SRS_Personal_Expense_Tracker.pdf) · [Project Report PDF](docs/FinPulse_Project_Report_Rashmi_Rajput.pdf) · [Presentation PPTX](docs/FinPulse_Presentation_Rashmi_Rajput.pptx)

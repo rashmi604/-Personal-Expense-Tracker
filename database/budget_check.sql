@@ -17,6 +17,7 @@ CREATE OR REPLACE PROCEDURE check_monthly_budget (
     v_budget_limit    BUDGET.BUDGET_LIMIT%TYPE;
     v_total_expenses  NUMBER(12, 2) := 0;
     v_total_income    NUMBER(12, 2) := 0;
+    v_total_refunds   NUMBER(12, 2) := 0;
     v_difference      NUMBER(12, 2) := 0;
     v_utilization     NUMBER(6, 2)  := 0;
     v_cat_over_count  NUMBER(5)     := 0;
@@ -35,8 +36,9 @@ BEGIN
 
     SELECT
         NVL(SUM(CASE WHEN TRANSACTION_TYPE = 'Expense' THEN AMOUNT ELSE 0 END), 0),
-        NVL(SUM(CASE WHEN TRANSACTION_TYPE = 'Income' THEN AMOUNT ELSE 0 END), 0)
-    INTO v_total_expenses, v_total_income
+        NVL(SUM(CASE WHEN TRANSACTION_TYPE = 'Income' THEN AMOUNT ELSE 0 END), 0),
+        NVL(SUM(CASE WHEN IS_REFUND = 1 THEN AMOUNT ELSE 0 END), 0)
+    INTO v_total_expenses, v_total_income, v_total_refunds
     FROM EXPENSES
     WHERE BUDGET_MONTH = v_month;
 
@@ -45,6 +47,7 @@ BEGIN
     DBMS_OUTPUT.PUT_LINE('------------------------------------------------------------');
     DBMS_OUTPUT.PUT_LINE('Budget Audit Report for Month : ' || v_month);
     DBMS_OUTPUT.PUT_LINE('Monthly Income                : INR ' || TO_CHAR(v_total_income, 'FM999,999,990.00'));
+    DBMS_OUTPUT.PUT_LINE('Refunds Credited (is_refund=1): INR ' || TO_CHAR(v_total_refunds, 'FM999,999,990.00'));
     DBMS_OUTPUT.PUT_LINE('Monthly Budget Limit          : INR ' || TO_CHAR(v_budget_limit, 'FM999,999,990.00'));
     DBMS_OUTPUT.PUT_LINE('Actual Monthly Expenses       : INR ' || TO_CHAR(v_total_expenses, 'FM999,999,990.00'));
     DBMS_OUTPUT.PUT_LINE('Budget Utilization            : ' || TO_CHAR(v_utilization, 'FM990.00') || '%');

@@ -1,0 +1,13 @@
+transaction_id,date,type,category,payment_mode,description,amount,rejection_reason
+TX-9901,2026-07-31,Expense,Shopping,UPI,Corrupted Missing Amount Row,,Missing or non-positive amount (BLANK)
+TX-9902,2026-09-31,Expense,Utilities & Bills,UPI,Invalid Month-End Sep 31 Date,1200,Invalid calendar/month-end date (2026-09-31)
+TX-9903,2026-09-30,Expense,Shopping,Debit Card,Negative Refund Reversal Test,-450,Missing or non-positive amount (-450)
+TX-9904,2026-13-40,Expense,Healthcare,UPI,Corrupted Calendar Month 13,750,Invalid calendar/month-end date (2026-13-40)
+TX-9905,2026-12-28,Expense,Shopping,Cash,Zero Amount Cancelled Entry,0,Missing or non-positive amount (0)
+TX-2004,2026-07-06,Expense,Food & Dining,UPI,Supermarket Monthly Groceries,3400.0,Duplicate transaction_id (TX-2004)
+TX-2018,2026-08-02,Expense,Housing & Rent,Bank Transfer,Monthly Apartment Rent,13500.0,Duplicate transaction_id (TX-2018)
+TX-2093,2026-12-27,Expense,Entertainment,Credit Card,Year-End Concert & Cinema,2500.0,Duplicate transaction_id (TX-2093)
+TX-2080,2026-12-01,Income,Salary,Bank Transfer,Monthly Tech Salary Credit,55000.0,Duplicate transaction_id (TX-2080)
+TX-DUP1,2026-10-17,Expense,Shopping,Credit Card,Festive Ethnic Wear & Gifts,5600.0,Duplicate composite transaction signature
+(BLANK),2026-11-29,Expense,Shopping,Debit Card,Running Shoes Replacement,1800.0,Duplicate composite transaction signature
+TX-DUP2,2026-12-29,Income,Investment,Bank Transfer,Sovereign Bond Interest Payout,3500.0,Duplicate composite transaction signature

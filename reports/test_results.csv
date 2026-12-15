@@ -1,0 +1,11 @@
+test_id,test_name,category,status,expected,actual,details
+T01,No Duplicate Primary Keys,Integrity,PASS,0 duplicates,0 duplicates,Unique PKs verified across fact(96) & 4 dims
+T02,No Missing Required Fields,Completeness,PASS,0 nulls/blanks,0 missing,All 13 required columns populated across 96 rows
+T03,Valid Value Ranges & ISO Dates,Validity,PASS,0 range violations,0 violations,"All amounts > 0, valid types, flags (0/1), and ISO dates"
+T04,Row Conservation (Zero Silent Drops),Auditability,PASS,108 raw (96+12),96 clean + 12 rejected,"dq_log=13 rules, schema=['issue', 'rule_applied', 'rows_affected']"
+T05,Star-Schema FK Referential Integrity,Schema,PASS,0 orphan FKs,0 orphan FKs,"100% of fact rows match dim_date, dim_category, dim_budget, dim_payment_mode"
+T06,Python Totals == SQLite SQL Totals,Parity,PASS,"Inc=387250.0, Exp=226400.0, Ref=2650.0","SQL Inc=387250.0, Exp=226400.0, Ref=2650.0","Exact decimal parity between Pandas, SQLite DB, and SQL Q1 CSV"
+T07,Row 10: Uncategorised Expense Imputation,Edge Case,PASS,"Raw uncat>=4, Clean uncat=0","Raw=6, Clean=0",All raw blank/Uncategorised labels mapped to canonical dim_category
+T08,Row 10: Refund Handling & Negative Quarantine,Edge Case,PASS,"2 refunds (INR 2,650) + TX-9903 rejected","2 refunds (INR 2650.0), neg_rej=True",Positive refunds tagged is_refund=1; negative reversal TX-9903 quarantined
+T09,Row 10: Month-End Boundary Dates Verification,Edge Case,PASS,6 valid month-ends + Sep-31 rejected,"6 valid (2026-07-31..2026-12-31), Sep-31 rej=True",All 6 calendar month-ends mapped cleanly; impossible dates quarantined
+T10,"Web JS, Oracle SQL & KPI JSON Parity",Sync,PASS,"JSON=96, JS=96, Oracle=96","JSON=96, JS=96, Oracle=96","reports/kpis.json, js/sample-data.js, and database/sample_data.sql in sync"

@@ -1,0 +1,37 @@
+<mxfile host="app.diagrams.net" modified="2026-12-15T15:35:00.000Z" agent="FinPulse" version="24.0.0">
+  <diagram id="star-schema-er" name="Star Schema ER Diagram">
+    <mxGraphModel dx="1100" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="fact" value="fact_transactions (FACT)&#xa;-------------------------&#xa;PK transaction_id (TEXT)&#xa;FK date_key (INT)&#xa;FK year_month (CHAR(7))&#xa;FK category_id (INT)&#xa;FK payment_mode_id (INT)&#xa;date (DATE)&#xa;type (Income | Expense)&#xa;description (TEXT)&#xa;amount (DECIMAL &gt; 0)&#xa;is_refund (0 | 1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E1B4B;strokeColor=#4F46E5;fontColor=#FFFFFF;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="410" y="210" width="260" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_date" value="dim_date (DIMENSION)&#xa;-------------------------&#xa;PK date_key (INT)&#xa;date (DATE, UNIQUE)&#xa;year_month (CHAR(7))&#xa;month_name (TEXT)&#xa;year, quarter, month_num&#xa;day_of_month, day_name&#xa;is_month_end (0 | 1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0D9488;strokeColor=#0F766E;fontColor=#FFFFFF;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="230" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_budget" value="dim_budget (DIMENSION)&#xa;-------------------------&#xa;PK budget_id (INT)&#xa;UQ year_month (CHAR(7))&#xa;month_name (TEXT)&#xa;budget_limit (DECIMAL &gt; 0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0284C7;strokeColor=#0369A1;fontColor=#FFFFFF;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="390" width="230" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_cat" value="dim_category (DIMENSION)&#xa;-------------------------&#xa;PK category_id (INT)&#xa;UQ category (TEXT)&#xa;category_type (Income|Expense)&#xa;monthly_budget_cap (DECIMAL)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4F46E5;strokeColor=#3730A3;fontColor=#FFFFFF;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="790" y="60" width="240" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_pm" value="dim_payment_mode (DIMENSION)&#xa;-------------------------&#xa;PK payment_mode_id (INT)&#xa;UQ payment_mode (TEXT)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#0F172A;fontColor=#FFFFFF;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="790" y="390" width="240" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="1 : *" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0F172A;strokeWidth=2;" edge="1" parent="1" source="dim_date" target="fact">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="1 : *" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0F172A;strokeWidth=2;" edge="1" parent="1" source="dim_budget" target="fact">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="1 : *" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0F172A;strokeWidth=2;" edge="1" parent="1" source="dim_cat" target="fact">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="1 : *" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0F172A;strokeWidth=2;" edge="1" parent="1" source="dim_pm" target="fact">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

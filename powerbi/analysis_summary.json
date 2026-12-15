@@ -1,22 +1,48 @@
 {
-  "cleaning_stats": {
-    "raw_rows": 100,
-    "dropped_invalid_date": 1,
-    "dropped_invalid_amount": 3,
-    "dropped_missing_or_invalid": 4,
-    "coerced_types": 1,
-    "duplicates_removed_by_id": 3,
-    "duplicates_removed_by_signature": 3,
-    "duplicates_removed": 6,
-    "imputed_categories": 3,
-    "generated_ids": 2,
-    "cleaned_rows": 90
+  "project": "Personal Expense Tracker and Budget Dashboard (FinPulse)",
+  "author": "Rashmi Rajput (2500320100900)",
+  "evaluation_window": "2026-07 to 2026-12",
+  "row_counts": {
+    "raw_rows": 108,
+    "cleaned_rows": 96,
+    "rejected_rows": 12,
+    "income_rows": 17,
+    "expense_rows": 79,
+    "refund_rows": 2
+  },
+  "headline_kpis": {
+    "total_income": 387250.0,
+    "total_expenses": 226400.0,
+    "net_savings": 160850.0,
+    "savings_rate_pct": 41.54,
+    "total_refunds_credited": 2650.0,
+    "monthly_budget_limit": 40000.0,
+    "period_budget_limit": 240000.0,
+    "period_budget_variance": 13600.0,
+    "period_utilization_pct": 94.33,
+    "months_exceeded": [
+      "2026-10",
+      "2026-12"
+    ],
+    "months_near_limit": [
+      "2026-08",
+      "2026-11"
+    ],
+    "months_within_budget": [
+      "2026-07",
+      "2026-09"
+    ],
+    "financial_health_score": 90.69,
+    "health_grade": "A+",
+    "next_month_forecast": 42555.0,
+    "forecast_trend": "Stable",
+    "pearson_shopping_vs_total_spend": 0.9891
   },
   "outlier_audit": {
-    "q1": 1350.0,
+    "q1": 1300.0,
     "q3": 2875.0,
-    "iqr": 1525.0,
-    "upper_cutoff": 5162.5,
+    "iqr": 1575.0,
+    "upper_cutoff": 5237.5,
     "outlier_count": 8,
     "categories": {
       "Housing & Rent": 6,
@@ -31,49 +57,49 @@
         "amount": 13500.0
       },
       {
-        "transaction_id": "TX-2017",
+        "transaction_id": "TX-2018",
         "date": "2026-08-02",
         "category": "Housing & Rent",
         "description": "Monthly Apartment Rent",
         "amount": 13500.0
       },
       {
-        "transaction_id": "TX-2031",
+        "transaction_id": "TX-2033",
         "date": "2026-09-02",
         "category": "Housing & Rent",
         "description": "Monthly Apartment Rent",
         "amount": 13500.0
       },
       {
-        "transaction_id": "TX-2046",
+        "transaction_id": "TX-2049",
         "date": "2026-10-02",
         "category": "Housing & Rent",
         "description": "Monthly Apartment Rent",
         "amount": 13500.0
       },
       {
-        "transaction_id": "TX-2060",
+        "transaction_id": "TX-2065",
         "date": "2026-11-02",
         "category": "Housing & Rent",
         "description": "Monthly Apartment Rent",
         "amount": 13500.0
       },
       {
-        "transaction_id": "TX-2075",
+        "transaction_id": "TX-2081",
         "date": "2026-12-02",
         "category": "Housing & Rent",
         "description": "Monthly Apartment Rent",
         "amount": 13500.0
       },
       {
-        "transaction_id": "TX-2052",
+        "transaction_id": "TX-2055",
         "date": "2026-10-17",
         "category": "Shopping",
         "description": "Festive Ethnic Wear & Gifts",
         "amount": 5600.0
       },
       {
-        "transaction_id": "TX-2081",
+        "transaction_id": "TX-2087",
         "date": "2026-12-14",
         "category": "Shopping",
         "description": "Winter Travel Gear & Gifts",
@@ -81,31 +107,272 @@
       }
     ]
   },
-  "financial_health": {
-    "score": 90.98,
-    "grade": "A+",
-    "breakdown": {
-      "savings_rate_pts": 35.0,
-      "monthly_budget_pts": 25.55,
-      "category_discipline_pts": 17.5,
-      "expense_stability_pts": 12.93
+  "monthly_summary": [
+    {
+      "year_month": "2026-07",
+      "month_name": "Jul 2026",
+      "total_income": 60500.0,
+      "total_expenses": 31950.0,
+      "total_savings": 28550.0,
+      "savings_rate_pct": 47.19,
+      "cumulative_savings": 28550.0,
+      "monthly_budget": 40000.0,
+      "budget_variance": 8050.0,
+      "budget_utilization_pct": 79.88,
+      "budget_status": "Within Budget",
+      "mom_expense_change": 0.0,
+      "mom_expense_pct": 0.0
+    },
+    {
+      "year_month": "2026-08",
+      "month_name": "Aug 2026",
+      "total_income": 64450.0,
+      "total_expenses": 35500.0,
+      "total_savings": 28950.0,
+      "savings_rate_pct": 44.92,
+      "cumulative_savings": 57500.0,
+      "monthly_budget": 40000.0,
+      "budget_variance": 4500.0,
+      "budget_utilization_pct": 88.75,
+      "budget_status": "Near Limit",
+      "mom_expense_change": 3550.0,
+      "mom_expense_pct": 11.11
+    },
+    {
+      "year_month": "2026-09",
+      "month_name": "Sep 2026",
+      "total_income": 58100.0,
+      "total_expenses": 31950.0,
+      "total_savings": 26150.0,
+      "savings_rate_pct": 45.01,
+      "cumulative_savings": 83650.0,
+      "monthly_budget": 40000.0,
+      "budget_variance": 8050.0,
+      "budget_utilization_pct": 79.88,
+      "budget_status": "Within Budget",
+      "mom_expense_change": -3550.0,
+      "mom_expense_pct": -10.0
+    },
+    {
+      "year_month": "2026-10",
+      "month_name": "Oct 2026",
+      "total_income": 71500.0,
+      "total_expenses": 44450.0,
+      "total_savings": 27050.0,
+      "savings_rate_pct": 37.83,
+      "cumulative_savings": 110700.0,
+      "monthly_budget": 40000.0,
+      "budget_variance": -4450.0,
+      "budget_utilization_pct": 111.12,
+      "budget_status": "Exceeded",
+      "mom_expense_change": 12500.0,
+      "mom_expense_pct": 39.12
+    },
+    {
+      "year_month": "2026-11",
+      "month_name": "Nov 2026",
+      "total_income": 64200.0,
+      "total_expenses": 38050.0,
+      "total_savings": 26150.0,
+      "savings_rate_pct": 40.73,
+      "cumulative_savings": 136850.0,
+      "monthly_budget": 40000.0,
+      "budget_variance": 1950.0,
+      "budget_utilization_pct": 95.12,
+      "budget_status": "Near Limit",
+      "mom_expense_change": -6400.0,
+      "mom_expense_pct": -14.4
+    },
+    {
+      "year_month": "2026-12",
+      "month_name": "Dec 2026",
+      "total_income": 68500.0,
+      "total_expenses": 44500.0,
+      "total_savings": 24000.0,
+      "savings_rate_pct": 35.04,
+      "cumulative_savings": 160850.0,
+      "monthly_budget": 40000.0,
+      "budget_variance": -4500.0,
+      "budget_utilization_pct": 111.25,
+      "budget_status": "Exceeded",
+      "mom_expense_change": 6450.0,
+      "mom_expense_pct": 16.95
     }
-  },
-  "expense_forecast": {
-    "projected_expense": 42055.0,
-    "trend": "Stable"
-  },
-  "total_income": 384600.0,
-  "total_expenses": 223800.0,
-  "total_savings": 160800.0,
-  "savings_rate_pct": 41.81,
-  "monthly_budget": 40000.0,
-  "months_over_budget": [
-    "2026-10",
-    "2026-12"
   ],
-  "months_near_limit": [
-    "2026-08",
-    "2026-11"
+  "category_summary": [
+    {
+      "category": "Housing & Rent",
+      "transaction_count": 6,
+      "total_amount": 81000.0,
+      "avg_amount": 13500.0,
+      "median_amount": 13500.0,
+      "max_amount": 13500.0,
+      "share_pct": 35.78,
+      "monthly_budget_cap": 13500.0,
+      "period_budget_cap": 81000.0,
+      "budget_variance": 0.0,
+      "utilization_pct": 100.0,
+      "budget_status": "Near Limit"
+    },
+    {
+      "category": "Food & Dining",
+      "transaction_count": 20,
+      "total_amount": 40400.0,
+      "avg_amount": 2020.0,
+      "median_amount": 1750.0,
+      "max_amount": 4600.0,
+      "share_pct": 17.84,
+      "monthly_budget_cap": 7000.0,
+      "period_budget_cap": 42000.0,
+      "budget_variance": 1600.0,
+      "utilization_pct": 96.19,
+      "budget_status": "Near Limit"
+    },
+    {
+      "category": "Shopping",
+      "transaction_count": 11,
+      "total_amount": 30900.0,
+      "avg_amount": 2809.09,
+      "median_amount": 2650.0,
+      "max_amount": 5600.0,
+      "share_pct": 13.65,
+      "monthly_budget_cap": 4500.0,
+      "period_budget_cap": 27000.0,
+      "budget_variance": -3900.0,
+      "utilization_pct": 114.44,
+      "budget_status": "Exceeded"
+    },
+    {
+      "category": "Utilities & Bills",
+      "transaction_count": 13,
+      "total_amount": 23250.0,
+      "avg_amount": 1788.46,
+      "median_amount": 1400.0,
+      "max_amount": 2950.0,
+      "share_pct": 10.27,
+      "monthly_budget_cap": 4000.0,
+      "period_budget_cap": 24000.0,
+      "budget_variance": 750.0,
+      "utilization_pct": 96.88,
+      "budget_status": "Near Limit"
+    },
+    {
+      "category": "Transportation",
+      "transaction_count": 11,
+      "total_amount": 19800.0,
+      "avg_amount": 1800.0,
+      "median_amount": 1350.0,
+      "max_amount": 4400.0,
+      "share_pct": 8.75,
+      "monthly_budget_cap": 3500.0,
+      "period_budget_cap": 21000.0,
+      "budget_variance": 1200.0,
+      "utilization_pct": 94.29,
+      "budget_status": "Near Limit"
+    },
+    {
+      "category": "Education",
+      "transaction_count": 6,
+      "total_amount": 12650.0,
+      "avg_amount": 2108.33,
+      "median_amount": 2025.0,
+      "max_amount": 2800.0,
+      "share_pct": 5.59,
+      "monthly_budget_cap": 3000.0,
+      "period_budget_cap": 18000.0,
+      "budget_variance": 5350.0,
+      "utilization_pct": 70.28,
+      "budget_status": "Within Budget"
+    },
+    {
+      "category": "Entertainment",
+      "transaction_count": 6,
+      "total_amount": 10350.0,
+      "avg_amount": 1725.0,
+      "median_amount": 1650.0,
+      "max_amount": 2500.0,
+      "share_pct": 4.57,
+      "monthly_budget_cap": 2500.0,
+      "period_budget_cap": 15000.0,
+      "budget_variance": 4650.0,
+      "utilization_pct": 69.0,
+      "budget_status": "Within Budget"
+    },
+    {
+      "category": "Healthcare",
+      "transaction_count": 6,
+      "total_amount": 8050.0,
+      "avg_amount": 1341.67,
+      "median_amount": 1400.0,
+      "max_amount": 1850.0,
+      "share_pct": 3.56,
+      "monthly_budget_cap": 2000.0,
+      "period_budget_cap": 12000.0,
+      "budget_variance": 3950.0,
+      "utilization_pct": 67.08,
+      "budget_status": "Within Budget"
+    }
+  ],
+  "payment_mode_summary": [
+    {
+      "payment_mode": "Bank Transfer",
+      "transaction_count": 6,
+      "total_amount": 81000.0,
+      "share_pct": 35.78
+    },
+    {
+      "payment_mode": "UPI",
+      "transaction_count": 36,
+      "total_amount": 67450.0,
+      "share_pct": 29.79
+    },
+    {
+      "payment_mode": "Credit Card",
+      "transaction_count": 21,
+      "total_amount": 56700.0,
+      "share_pct": 25.04
+    },
+    {
+      "payment_mode": "Debit Card",
+      "transaction_count": 12,
+      "total_amount": 16700.0,
+      "share_pct": 7.38
+    },
+    {
+      "payment_mode": "Cash",
+      "transaction_count": 4,
+      "total_amount": 4550.0,
+      "share_pct": 2.01
+    }
+  ],
+  "income_summary": [
+    {
+      "category": "Salary",
+      "transaction_count": 6,
+      "total_amount": 324000.0,
+      "avg_amount": 54000.0,
+      "share_pct": 83.67
+    },
+    {
+      "category": "Freelance",
+      "transaction_count": 4,
+      "total_amount": 36000.0,
+      "avg_amount": 9000.0,
+      "share_pct": 9.3
+    },
+    {
+      "category": "Other Income",
+      "transaction_count": 4,
+      "total_amount": 15750.0,
+      "avg_amount": 3937.5,
+      "share_pct": 4.07
+    },
+    {
+      "category": "Investment",
+      "transaction_count": 3,
+      "total_amount": 11500.0,
+      "avg_amount": 3833.33,
+      "share_pct": 2.97
+    }
   ]
 }

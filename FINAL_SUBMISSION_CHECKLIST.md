@@ -1,61 +1,45 @@
-# Final Submission Checklist
+# Final Submission & Evaluator Checklist (P20 & HCL Tech Audit)
 
-**Project:** FinPulse — Personal Expense Tracker and Budget Analytics Dashboard  
-**Student Name:** Rashmi Rajput  
-**Roll Number:** `2500320100900`  
-**Admission Number:** `2025B01011051`  
-**Email Address:** `rashmi.25b01011051@abes.ac.in`  
-**GitHub Repository:** `https://github.com/rashmi604/-Personal-Expense-Tracker.git`  
-**Live Deployed URL:** `https://rashmi604.github.io/-Personal-Expense-Tracker/`  
-**Branch:** `main`
+**Student:** Rashmi Rajput (`Roll No: 2500320100900` | `Admission No: 2025B01011051` | `rashmi.25b01011051@abes.ac.in`)  
+**Project:** No. 9 — Personal Expense Tracker and Budget Dashboard (`FinPulse`)  
+**Domain:** Banking and Finance
 
 ---
 
-## 1. Deliverable Inventory Check
-
-### Frontend (`index.html`, `css/`, `js/`)
-- [x] `index.html` — Multi-view workspace (`Overview`, `Transactions`, `Budgets & Goals`, `Data Lab & IQR`), Add/Edit modal, Light/Dark toggle, and Undo toast.
-- [x] `css/styles.css` — Custom Indigo/Teal Light & Dark theme, responsive sidebar/grid breakpoints, print styles, and `tabular-nums`.
-- [x] `js/sample-data.js` — Canonical 90-transaction dataset (`2026-07` to `2026-12`), `₹40,000.00` monthly budget, `₹2,00,000.00` savings goal, and 8 per-category caps.
-- [x] `js/charts.js` — 4 theme-aware HTML5 Canvas visualizations (`Cashflow Grouped Bar`, `Cumulative Savings Trajectory`, clickable `Category Donut`, `Financial Health Gauge`) with XSS-safe tooltips.
-- [x] `js/app.js` — Full Add/Edit/Delete CRUD with Undo, column sorting, pagination, per-category budgets, flexible CSV import/cleaning, CSV/JSON/Print export, and `localStorage` persistence.
-
-### Python ETL & Analytics (`data_cleaning.py`, `expense_analysis.py`, `data/`)
-- [x] `requirements.txt` — `pandas>=2.0.0`
-- [x] `data/raw_transactions.csv` — `100` raw rows with 10 real-world dirty cases (`4` dropped, `1` coerced type, `6` duplicates removed, `3` imputed categories, `2` missing IDs -> `90` clean rows).
-- [x] `data_cleaning.py` — Multi-format date parser, currency prefix stripping (`INR`, `Rs.`, `₹`, `$`), type inference, keyword category imputation, deterministic `TX-AUTO-` IDs, and deduplication.
-- [x] `expense_analysis.py` — 7 Power BI CSV exports, `analysis_summary.json`, dynamic `docs/data_quality_report.md`, Tukey 1.5x IQR audit, Financial Health Score (`90.98/100`), and 3M WMA forecast (`₹42,055.00`).
-
-### Oracle SQL & PL/SQL (`database/`)
-- [x] `database/schema.sql` — `BUDGET`, `CATEGORY_BUDGET`, `EXPENSES`, `BUDGET_ALERTS_LOG`, `SEQ_BUDGET_ALERT_ID`, `V_MONTHLY_BUDGET_SUMMARY`, `V_CATEGORY_BUDGET_SUMMARY`, and statement-level trigger `TRG_AUDIT_EXPENSE_MUTATION`.
-- [x] `database/sample_data.sql` — `SET DEFINE OFF;` + `6` monthly budgets + `8` category caps + `90` transactions.
-- [x] `database/queries.sql` — 8 analytical queries (`OVER()`, `DENSE_RANK()`, `LAG()`, running cashflow balance, category budget variance).
-- [x] `database/budget_check.sql` — PL/SQL procedure `check_monthly_budget(p_month)` checking monthly and category-level caps.
-- [x] `database/run_all.sql` — Single-step SQL Developer (F5) / SQL*Plus execution runner.
-
-### Power BI Assets (`powerbi/`)
-- [x] `powerbi/cleaned_transactions.csv` (`90` rows), `budget_targets.csv` (`6` rows), `category_budgets.csv` (`8` rows)
-- [x] `powerbi/monthly_summary.csv`, `category_summary.csv`, `income_summary.csv`, `monthly_category_breakdown.csv`, `analysis_summary.json`
-- [x] `powerbi/dax_measures.dax` — 14 formatted DAX measures
-- [x] `powerbi/power_query_setup.m` — Star-schema Power Query M ingestion script
-- [x] `powerbi/theme.json` — Indigo & Teal Power BI visual theme
-- [x] `powerbi/powerbi_dashboard_guide.md` — Complete Power BI Desktop build & verification guide
-
-### Automated Tests & Documentation (`tests/`, `README.md`, `docs/`)
-- [x] `tests/test_project.py` — 14 `unittest` checks covering ETL edge cases, 90-row `JS == CSV == SQL` parity, `sqlite3` equivalence, SQL standards, and Power BI artifacts.
-- [x] `docs/FinPulse_Project_Report_Rashmi_Rajput.pdf` — Formal 22-page academic PDF report with Cover Page, TOC, Vector Architecture Diagrams, 7 Matplotlib EDA charts, 4 live GitHub Pages screenshots, and Appendices A–D.
-- [x] `README.md`, `docs/project_report.md`, `docs/data_quality_report.md` — Authored for Rashmi Rajput (`2500320100900`).
-- [x] `docs/screenshots/` — Live browser screenshots of redesigned FinPulse dashboard.
+## 1. HCL Tech Mandatory Requirements Check
+| Requirement | Artifact Delivered | Status | Verification Evidence |
+| :--- | :--- | :---: | :--- |
+| **Create a Python IPYNB file** | `notebooks/expense_analysis.ipynb` | PASS | 20 cells executed via `nbconvert`; Markdown cell before every Code cell; insights cite verified numbers. |
+| **Create a separate SRS file** | `docs/SRS_Personal_Expense_Tracker.md` & `.pdf` | PASS | Includes `FR1..FR10`, `NFR1..NFR6` w/ measurement metrics, data requirements, acceptance criteria. |
+| **Add GitHub repo link to SRS** | Inside `docs/SRS_Personal_Expense_Tracker.md` & `.pdf` | PASS | `https://github.com/rashmi604/-Personal-Expense-Tracker` appears in header & Section 1.3. |
+| **Include all Excel Right-Corner / Col H details** | Across `src/`, `sql/`, `app/`, `powerbi/`, `excel/`, `tests/` | PASS | Clean CSV (`data/clean/`), SQL/Star Schema, Power BI 3-page DAX guide, Streamlit app, Excel workbook, P15 tests, demo guide. |
+| **Create a PowerPoint presentation** | `docs/FinPulse_Presentation_Rashmi_Rajput.pptx` | PASS | Multi-slide visual deck with embedded ER diagram, EDA charts, live screenshots, SRS & GitHub links. |
+| **Upload the code on GitHub** | `https://github.com/rashmi604/-Personal-Expense-Tracker` | PASS | Pushed cleanly to `main` branch + deployed on GitHub Pages. |
 
 ---
 
-## 2. Post-Download Final Local Steps (If Running Fresh on New Machine)
+## 2. Prompts P1–P20 & Excel Must-Submit Verification
+| Item | Required Deliverable | Status | Actual Project File(s) |
+| :--- | :--- | :---: | :--- |
+| **P1** | 3-sentence problem, 4 objectives, 6 business questions | PASS | `docs/project_definition.md` |
+| **P2** | 1-page Synopsis w/ exact headings & 6-week plan | PASS | `docs/synopsis.md` |
+| **P3** | Separate SRS (`FR1..FR10`, `NFR1..NFR6`, Acceptance) | PASS | `docs/SRS_Personal_Expense_Tracker.md` & `.pdf` |
+| **P4** | Fixed-seed synthetic generator -> `data/raw/` | PASS | `src/generate_data.py` (`seed=42`, `108` rows) |
+| **P5** | Data Dictionary pasteable table & CSV | PASS | `docs/data_dictionary.md`, `docs/data_dictionary.csv` |
+| **P6** | Python cleaner -> `data/clean/` + `data_quality_log.csv` (no silent drops) | PASS | `src/clean_data.py` (`96` clean + `12` rejected = `108`) |
+| **P7** | Star Schema DDL (`PK`/`FK`/`CHECK`), Oracle diffs, ER diagram | PASS | `sql/schema.sql`, `database/schema.sql`, `docs/diagrams/star_schema_er.drawio` & `.png` |
+| **P8** | SQLite loader & 7 query CSV exports (`JOIN`, `GROUP BY`, `CASE`, `LAG`) | PASS | `src/run_sql.py`, `sql/queries.sql`, `reports/sql_q1..q7_*.csv` |
+| **P9** | `reports/kpis.json` + 4 PNG charts w/ documented assumptions | PASS | `src/analyze_kpis.py`, `reports/kpis.json`, `reports/chart_1..4_*.png` |
+| **P10** | Jupyter notebook (MD before every Code cell) | PASS | `notebooks/expense_analysis.ipynb` |
+| **P11** | Streamlit app (`app/streamlit_app.py`) w/ sidebar filters, 4 KPIs, 3 charts, caption | PASS | `app/streamlit_app.py` (smoke-tested cleanly) |
+| **P12–P13** | Power BI Star Schema, Mark Date Table, DAX (1-line explanations), 3-page + 1 drill-through | PASS* | `powerbi/dax_measures.dax`, `power_query_setup.m`, `powerbi_dashboard_guide.md` *(Note 1)* |
+| **P14** | Excel Power Query steps, Pivots, Slicers & `SUMIFS` cross-checks | PASS | `docs/excel_guide.md`, `excel/Personal_Expense_Tracker.xlsx` |
+| **P15** | `tests/test_pipeline.py` (keys, nulls, ranges, Python==SQL, FKs, Row 10 edge cases) -> CSV | PASS | `tests/test_pipeline.py`, `reports/test_results.csv` (`10/10 PASS`) |
+| **P16** | `README.md` (verified facts only, 5-step run, AI usage, demo link) | PASS | `README.md` |
+| **P17** | Final Report (all 11 required headings, verified numbers only) | PASS | `docs/project_report.md` & `docs/FinPulse_Project_Report_Rashmi_Rajput.pdf` |
+| **P18** | Line-by-line explanation + 10 viva Q&As | PASS | `docs/viva_guide.md` |
+| **Sheet 3 / Col H** | 2-min demo walkthrough guide | PASS | `docs/demo_video_guide.md` *(Note 2)* |
 
-1. Run Python verification once Python 3.10+ & Pandas are installed:
-   ```bash
-   pip install -r requirements.txt
-   python expense_analysis.py
-   python -m unittest discover -s tests -v
-   ```
-2. Build & save `powerbi/Personal_Expense_Tracker.pbix` in Microsoft Power BI Desktop using [`powerbi/powerbi_dashboard_guide.md`](powerbi/powerbi_dashboard_guide.md), `powerbi/power_query_setup.m`, `powerbi/dax_measures.dax`, and `powerbi/theme.json`.
-3. Optionally execute `@database/run_all.sql` on Oracle SQL Developer / SQL*Plus / Oracle Live SQL (`SET DEFINE OFF; SET SERVEROUTPUT ON;`).
+### Honest Evaluator Notes
+1. **Microsoft Power BI `.pbix` Binary:** Since proprietary compressed `.pbix` VertiPaq archives require saving interactively inside Microsoft Power BI Desktop GUI, all tested star-schema CSVs, `power_query_setup.m`, `16` DAX measures, `theme.json`, and step-by-step instructions (`powerbi/powerbi_dashboard_guide.md`) are prepared so Rashmi can open Power BI Desktop, click **Transform Data / Import**, **Mark `dim_date` as Date Table**, and click **File → Save As → `powerbi/Personal_Expense_Tracker.pbix`** in ~2 minutes before zipping/uploading if `.pbix` GUI binary is needed.
+2. **2-Minute Demo Video Recording (`.mp4`):** Screen capture of the presenter's voice/screen is recorded interactively by the student using `docs/demo_video_guide.md` as the step-by-step teleprompter.
