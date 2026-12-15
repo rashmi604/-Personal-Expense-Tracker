@@ -226,7 +226,10 @@
 
   function loadState() {
     try {
-      const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
+      const urlTheme = new URLSearchParams(window.location.search).get("theme");
+      const savedTheme = urlTheme === "dark" || urlTheme === "light"
+        ? urlTheme
+        : localStorage.getItem(STORAGE_KEYS.theme);
       applyTheme(savedTheme === "dark" ? "dark" : "light");
 
       const savedTx = localStorage.getItem(STORAGE_KEYS.transactions);
