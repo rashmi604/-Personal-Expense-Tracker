@@ -186,6 +186,19 @@ def main() -> None:
             mime="text/csv",
         )
 
+    exp_only = filtered[filtered["type"] == "Expense"]
+    if not exp_only.empty:
+        q1 = float(exp_only["amount"].quantile(0.25))
+        q3 = float(exp_only["amount"].quantile(0.75))
+        iqr_fence = q3 + 1.5 * (q3 - q1)
+        outliers = exp_only[exp_only["amount"] > iqr_fence].sort_values("amount", ascending=False)
+        with st.expander(f"Tukey 1.5x IQR Outlier Inspector ({len(outliers)} flags > INR {iqr_fence:,.2f})", expanded=False):
+            st.write(f"**Q1:** `INR {q1:,.2f}` | **Q3:** `INR {q3:,.2f}` | **Upper Fence:** `INR {iqr_fence:,.2f}`")
+            st.dataframe(
+                outliers[["transaction_id", "date", "category", "payment_mode", "description", "amount"]],
+                width="stretch",
+            )
+
     st.caption(
         "Data Source: data/clean/fact_transactions.csv (96 canonical clean records curated from 108 raw entries via src/clean_data.py) | Author: Rashmi Rajput (2500320100900)"
     )
