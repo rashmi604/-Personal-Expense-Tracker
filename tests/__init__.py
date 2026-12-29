@@ -1,1 +1,1 @@
-"""Automated verification test package for Personal Expense Tracker."""
+"""Automated FinPulse test package covering ETL rules, SQLite parity, KPIs, and UI."""
