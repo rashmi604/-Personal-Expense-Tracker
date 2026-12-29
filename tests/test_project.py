@@ -1,5 +1,6 @@
 """Automated unit, integration, SQL-parity, analytics, and Streamlit test suite."""
 
+from contextlib import closing
 import json
 import sqlite3
 import tempfile
@@ -65,7 +66,7 @@ class TestFinPulseUnits(unittest.TestCase):
         self.assertIn("Invalid calendar/month-end date (2026-09-31)", set(rej_df["rejection_reason"]))
 
     def test_sqlite_views_indexes_and_lag_trend(self) -> None:
-        with sqlite3.connect(DB_PATH) as conn:
+        with closing(sqlite3.connect(DB_PATH)) as conn:
             indexes = {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='index';").fetchall()}
             self.assertIn("idx_fact_payment_mode", indexes)
             view_rows = conn.execute("SELECT year_month, budget_status FROM v_monthly_budget_summary ORDER BY year_month;").fetchall()
@@ -90,6 +91,17 @@ class TestFinPulseUnits(unittest.TestCase):
         oct_dec = [m["total_expenses"] for m in kpis["monthly_summary"][-3:]]
         expected_wma = round(0.2 * oct_dec[0] + 0.3 * oct_dec[1] + 0.5 * oct_dec[2], 2)
         self.assertAlmostEqual(hl["next_month_forecast"], expected_wma, places=2)
+
+    def test_streamlit_sidebar_filter_reactivity(self) -> None:
+        from streamlit.testing.v1 import AppTest
+
+        at = AppTest.from_file(str(ROOT_DIR / "app" / "streamlit_app.py")).run()
+        self.assertFalse(at.exception)
+        self.assertEqual([m.value for m in at.metric], ["INR 387,250.00", "INR 226,400.00", "INR 160,850.00", "94.33%"])
+
+        at.sidebar.radio[0].set_value("Refunds Only (is_refund=1)").run()
+        self.assertFalse(at.exception)
+        self.assertEqual(at.metric[0].value, "INR 2,650.00")
 
 
 if __name__ == "__main__":
