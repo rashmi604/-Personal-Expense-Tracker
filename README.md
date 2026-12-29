@@ -3,6 +3,7 @@
 [![Live Dashboard](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0D9488?style=for-the-badge)](https://rashmi604.github.io/-Personal-Expense-Tracker/)
 [![Repository](https://img.shields.io/badge/GitHub-Repository-4F46E5?style=for-the-badge)](https://github.com/rashmi604/-Personal-Expense-Tracker)
 [![Pipeline Tests](https://img.shields.io/badge/Pipeline%20Tests-10%2F10%20PASS-16A34A?style=for-the-badge)](reports/test_results.csv)
+[![FinPulse CI](https://github.com/rashmi604/-Personal-Expense-Tracker/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 
 **B.Tech 2nd-Year Data Analytics Capstone (Project No. 9 · Domain: Banking and Finance)**  
 **Author:** Rashmi Rajput | **Roll No:** `2500320100900` | **Admission No:** `2025B01011051` | **Email:** `rashmi.25b01011051@abes.ac.in`
@@ -122,3 +123,4 @@ AI assistance was used responsibly to scaffold project documentation (`SRS`, `Sy
 - **Live Interactive Dashboard (GitHub Pages):** [https://rashmi604.github.io/-Personal-Expense-Tracker/](https://rashmi604.github.io/-Personal-Expense-Tracker/)
 - **Source Repository (GitHub):** [https://github.com/rashmi604/-Personal-Expense-Tracker](https://github.com/rashmi604/-Personal-Expense-Tracker)
 - **Key Documents:** [SRS PDF](docs/SRS_Personal_Expense_Tracker.pdf) · [Project Report PDF](docs/FinPulse_Project_Report_Rashmi_Rajput.pdf) · [Presentation PPTX](docs/FinPulse_Presentation_Rashmi_Rajput.pptx)
+- **Engineering Guides:** [Architecture](docs/ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Security Policy](SECURITY.md)
