@@ -8,6 +8,7 @@ Prints PASS/FAIL per test case and writes reports/test_results.csv.
 
 from __future__ import annotations
 
+from contextlib import closing
 import csv
 import json
 import re
@@ -104,7 +105,7 @@ def run_all_tests() -> Tuple[bool, List[Dict[str, str]]]:
         m_cat = int((~fact["category_id"].isin(dim_cat["category_id"])).sum())
         m_bud = int((~fact["year_month"].isin(dim_budget["year_month"])).sum())
         m_pm = int((~fact["payment_mode_id"].isin(dim_pm["payment_mode_id"])).sum())
-        with sqlite3.connect(DB_PATH) as conn:
+        with closing(sqlite3.connect(DB_PATH)) as conn:
             conn.execute("PRAGMA foreign_keys = ON;")
             fk_issues = len(conn.execute("PRAGMA foreign_key_check;").fetchall())
         tot = m_date + m_cat + m_bud + m_pm + fk_issues
@@ -115,7 +116,7 @@ def run_all_tests() -> Tuple[bool, List[Dict[str, str]]]:
         py_inc = round(float(fact.loc[fact["type"] == "Income", "amount"].sum()), 2)
         py_exp = round(float(fact.loc[fact["type"] == "Expense", "amount"].sum()), 2)
         py_ref = round(float(fact.loc[fact["is_refund"] == 1, "amount"].sum()), 2)
-        with sqlite3.connect(DB_PATH) as conn:
+        with closing(sqlite3.connect(DB_PATH)) as conn:
             row = conn.execute(
                 """
                 SELECT
