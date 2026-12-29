@@ -92,9 +92,10 @@ CREATE TABLE fact_transactions (
     FOREIGN KEY (payment_mode_id) REFERENCES dim_payment_mode (payment_mode_id)
 );
 
-CREATE INDEX idx_fact_month_type ON fact_transactions (year_month, type);
-CREATE INDEX idx_fact_category   ON fact_transactions (category_id);
-CREATE INDEX idx_fact_date_key   ON fact_transactions (date_key);
+CREATE INDEX idx_fact_month_type   ON fact_transactions (year_month, type);
+CREATE INDEX idx_fact_category     ON fact_transactions (category_id);
+CREATE INDEX idx_fact_payment_mode ON fact_transactions (payment_mode_id);
+CREATE INDEX idx_fact_date_key     ON fact_transactions (date_key);
 
 -- ----------------------------------------------------------------------------
 -- Reporting View: v_monthly_budget_summary
