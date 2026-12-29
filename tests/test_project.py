@@ -64,6 +64,20 @@ class TestFinPulseUnits(unittest.TestCase):
         self.assertTrue((rej_df["rejection_reason"].str.strip() != "").all())
         self.assertIn("Invalid calendar/month-end date (2026-09-31)", set(rej_df["rejection_reason"]))
 
+    def test_sqlite_views_indexes_and_lag_trend(self) -> None:
+        with sqlite3.connect(DB_PATH) as conn:
+            indexes = {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='index';").fetchall()}
+            self.assertIn("idx_fact_payment_mode", indexes)
+            view_rows = conn.execute("SELECT year_month, budget_status FROM v_monthly_budget_summary ORDER BY year_month;").fetchall()
+        self.assertEqual(len(view_rows), 6)
+        status_map = dict(view_rows)
+        self.assertEqual(status_map["2026-10"], "Exceeded")
+        self.assertEqual(status_map["2026-12"], "Exceeded")
+
+        lag_df = pd.read_csv(REPORTS_DIR / "sql_q3_mom_lag_trend.csv")
+        oct_row = lag_df.loc[lag_df["year_month"] == "2026-10"].iloc[0]
+        self.assertEqual(float(oct_row["mom_expense_change"]), 12500.0)
+
 
 if __name__ == "__main__":
     unittest.main()
