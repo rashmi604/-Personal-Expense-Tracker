@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 from typing import Dict, List, Tuple
 import pandas as pd
@@ -455,6 +456,15 @@ def clean_all_data(raw_dir: Path = RAW_DIR, clean_dir: Path = CLEAN_DIR) -> Dict
     }
 
 
+def parse_args() -> argparse.Namespace:
+    """Parse CLI options for raw input directory and cleaned star-schema output directory."""
+    parser = argparse.ArgumentParser(description="Clean raw FinPulse CSVs into star-schema tables.")
+    parser.add_argument("--raw-dir", type=Path, default=RAW_DIR, help="Directory with raw CSV inputs")
+    parser.add_argument("--clean-dir", type=Path, default=CLEAN_DIR, help="Output directory for clean CSVs")
+    return parser.parse_args()
+
+
 if __name__ == "__main__":
-    summary = clean_all_data()
+    args = parse_args()
+    summary = clean_all_data(raw_dir=args.raw_dir, clean_dir=args.clean_dir)
     print("Cleaning completed with zero silent drops:", summary)
