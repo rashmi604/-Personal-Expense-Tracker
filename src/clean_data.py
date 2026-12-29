@@ -145,8 +145,17 @@ def _normalize_payment_mode(raw_mode: object) -> Tuple[str, bool]:
     return text.title(), True
 
 
+def _validate_raw_inputs(raw_dir: Path) -> None:
+    """Verify all three expected raw CSV files exist before cleaning starts."""
+    required_files = ("raw_transactions.csv", "raw_categories.csv", "raw_budgets.csv")
+    missing = [name for name in required_files if not (raw_dir / name).is_file()]
+    if missing:
+        raise FileNotFoundError(f"Missing required raw CSV inputs in {raw_dir}: {missing}")
+
+
 def clean_all_data(raw_dir: Path = RAW_DIR, clean_dir: Path = CLEAN_DIR) -> Dict[str, object]:
     """Read raw CSVs, fix every anomaly, log rule counts, quarantine rejects, and write star tables."""
+    _validate_raw_inputs(raw_dir)
     clean_dir.mkdir(parents=True, exist_ok=True)
     raw_tx = pd.read_csv(raw_dir / "raw_transactions.csv", dtype=str, keep_default_na=False)
     raw_cats = pd.read_csv(raw_dir / "raw_categories.csv")
