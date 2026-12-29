@@ -40,6 +40,20 @@ class TestFinPulseUnits(unittest.TestCase):
         self.assertEqual(float(amts.iloc[3]), -450.0)
         self.assertTrue(pd.isna(amts.iloc[4]))
 
+    def test_category_imputation_and_payment_mode_normalization(self) -> None:
+        cat_med, changed_med = _normalize_category("Uncategorised", "Apollo Pharmacy & Vitamin D", "Expense")
+        self.assertEqual(cat_med, "Healthcare")
+        self.assertTrue(changed_med)
+
+        cat_trim, changed_trim = _normalize_category("  food & dining  ", "Groceries", "Expense")
+        self.assertEqual(cat_trim, "Food & Dining")
+        self.assertTrue(changed_trim)
+
+        self.assertEqual(_infer_category("Unknown Merchant", "Income"), "Other Income")
+        pm_mode, pm_changed = _normalize_payment_mode(" credit  card ")
+        self.assertEqual(pm_mode, "Credit Card")
+        self.assertTrue(pm_changed)
+
 
 if __name__ == "__main__":
     unittest.main()
