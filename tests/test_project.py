@@ -78,6 +78,19 @@ class TestFinPulseUnits(unittest.TestCase):
         oct_row = lag_df.loc[lag_df["year_month"] == "2026-10"].iloc[0]
         self.assertEqual(float(oct_row["mom_expense_change"]), 12500.0)
 
+    def test_kpi_json_iqr_and_wma_forecast_math(self) -> None:
+        kpis = json.loads((REPORTS_DIR / "kpis.json").read_text(encoding="utf-8"))
+        hl = kpis["headline_kpis"]
+        iqr = kpis["outlier_audit"]
+
+        self.assertAlmostEqual(iqr["upper_cutoff"], iqr["q3"] + 1.5 * iqr["iqr"], places=2)
+        self.assertEqual(iqr["outlier_count"], 8)
+        self.assertEqual(hl["health_grade"], "A+")
+
+        oct_dec = [m["total_expenses"] for m in kpis["monthly_summary"][-3:]]
+        expected_wma = round(0.2 * oct_dec[0] + 0.3 * oct_dec[1] + 0.5 * oct_dec[2], 2)
+        self.assertAlmostEqual(hl["next_month_forecast"], expected_wma, places=2)
+
 
 if __name__ == "__main__":
     unittest.main()
