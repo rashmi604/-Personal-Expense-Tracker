@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import csv
 import random
 from pathlib import Path
@@ -240,6 +241,15 @@ def generate_all_raw_files(raw_dir: Path = RAW_DIR, seed: int = SEED) -> Dict[st
     }
 
 
+def parse_args() -> argparse.Namespace:
+    """Parse CLI options for raw dataset seed and destination folder."""
+    parser = argparse.ArgumentParser(description="Generate seeded FinPulse raw CSV inputs.")
+    parser.add_argument("--seed", type=int, default=SEED, help="Deterministic RNG seed (default: 42)")
+    parser.add_argument("--raw-dir", type=Path, default=RAW_DIR, help="Output directory for raw CSV files")
+    return parser.parse_args()
+
+
 if __name__ == "__main__":
-    counts = generate_all_raw_files()
-    print(f"Generated raw star-schema inputs (seed={SEED}) into {RAW_DIR}: {counts}")
+    args = parse_args()
+    counts = generate_all_raw_files(raw_dir=args.raw_dir, seed=args.seed)
+    print(f"Generated raw star-schema inputs (seed={args.seed}) into {args.raw_dir}: {counts}")
