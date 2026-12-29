@@ -54,6 +54,16 @@ class TestFinPulseUnits(unittest.TestCase):
         self.assertEqual(pm_mode, "Credit Card")
         self.assertTrue(pm_changed)
 
+    def test_missing_raw_inputs_raises_and_quarantine_audited(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(FileNotFoundError):
+                clean_all_data(raw_dir=Path(tmp) / "missing_raw", clean_dir=Path(tmp) / "out_clean")
+
+        rej_df = pd.read_csv(ROOT_DIR / "data" / "clean" / "rejected_rows.csv", dtype=str, keep_default_na=False)
+        self.assertEqual(len(rej_df), 12)
+        self.assertTrue((rej_df["rejection_reason"].str.strip() != "").all())
+        self.assertIn("Invalid calendar/month-end date (2026-09-31)", set(rej_df["rejection_reason"]))
+
 
 if __name__ == "__main__":
     unittest.main()
