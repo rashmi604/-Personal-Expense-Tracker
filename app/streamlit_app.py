@@ -175,10 +175,15 @@ def main() -> None:
         plt.close(fig3)
 
     with st.expander(f"Inspect Filtered Transaction Ledger ({len(filtered)} rows)", expanded=False):
-        st.dataframe(
-            filtered[["transaction_id", "date", "type", "category", "payment_mode", "is_refund", "is_month_end", "description", "amount"]]
-            .sort_values(["date", "transaction_id"], ascending=[False, False]),
-            use_container_width=None,
+        ledger_view = filtered[
+            ["transaction_id", "date", "type", "category", "payment_mode", "is_refund", "is_month_end", "description", "amount"]
+        ].sort_values(["date", "transaction_id"], ascending=[False, False])
+        st.dataframe(ledger_view, width="stretch")
+        st.download_button(
+            label="Download Filtered Ledger CSV",
+            data=ledger_view.to_csv(index=False).encode("utf-8"),
+            file_name="finpulse_filtered_ledger.csv",
+            mime="text/csv",
         )
 
     st.caption(
