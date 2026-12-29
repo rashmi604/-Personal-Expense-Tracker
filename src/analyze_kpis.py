@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 from typing import Dict, List
@@ -529,6 +530,15 @@ def run_kpi_analysis(clean_dir: Path = CLEAN_DIR, reports_dir: Path = REPORTS_DI
     return kpis_payload
 
 
+def parse_args() -> argparse.Namespace:
+    """Parse CLI options for KPI and chart generation."""
+    parser = argparse.ArgumentParser(description="Compute FinPulse KPIs, PNG charts, and synced BI files.")
+    parser.add_argument("--clean-dir", type=Path, default=CLEAN_DIR, help="Directory containing cleaned star-schema CSVs")
+    parser.add_argument("--reports-dir", type=Path, default=REPORTS_DIR, help="Output directory for KPIs JSON and charts")
+    return parser.parse_args()
+
+
 if __name__ == "__main__":
-    res = run_kpi_analysis()
+    args = parse_args()
+    res = run_kpi_analysis(clean_dir=args.clean_dir, reports_dir=args.reports_dir)
     print("KPI analysis complete:", json.dumps(res["headline_kpis"], indent=2))
