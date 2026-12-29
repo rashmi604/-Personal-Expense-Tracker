@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import re
 import sqlite3
 from pathlib import Path
@@ -71,12 +72,32 @@ def build_and_run_sql(
             res_df.to_csv(reports_dir / out_name, index=False)
             loaded_counts[out_name] = int(len(res_df))
 
+        fk_violations = conn.execute("PRAGMA foreign_key_check;").fetchall()
+        if fk_violations:
+            raise RuntimeError(f"SQLite foreign key integrity violations detected: {fk_violations}")
+
         conn.commit()
         return loaded_counts
     finally:
         conn.close()
 
 
+def parse_args() -> argparse.Namespace:
+    """Parse CLI options for SQLite build and query CSV export."""
+    parser = argparse.ArgumentParser(description="Build SQLite star schema DB and export query CSVs.")
+    parser.add_argument("--clean-dir", type=Path, default=CLEAN_DIR, help="Directory containing cleaned star-schema CSVs")
+    parser.add_argument("--db-path", type=Path, default=DB_PATH, help="Output SQLite database file path")
+    parser.add_argument("--reports-dir", type=Path, default=REPORTS_DIR, help="Directory for SQL query CSV exports")
+    return parser.parse_args()
+
+
 if __name__ == "__main__":
-    summary = build_and_run_sql()
+    args = parse_args()
+    summary = build_and_run_sql(
+        clean_dir=args.clean_dir,
+        schema_path=SQL_DIR / "schema.sql",
+        queries_path=SQL_DIR / "queries.sql",
+        db_path=args.db_path,
+        reports_dir=args.reports_dir,
+    )
     print("SQLite build & 7 query CSV exports completed:", summary)
