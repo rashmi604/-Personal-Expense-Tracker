@@ -5,6 +5,7 @@
 -- Description: Seven analytical SQLite queries answering all business questions
 --              using JOIN, GROUP BY, CASE, and LAG() window functions.
 --              Oracle differences are documented directly in each query header.
+-- Execution:   Run automatically by src/run_sql.py (exports reports/sql_q1..q7_*.csv).
 -- ============================================================================
 
 -- Q1: Monthly Cashflow, Savings Rate & 3-Tier Budget Compliance (JOIN + GROUP BY + CASE)
