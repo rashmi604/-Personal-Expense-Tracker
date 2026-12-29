@@ -1558,6 +1558,11 @@
       if (e.key === "Escape" && !els.txModal.classList.contains("hidden")) {
         closeTransactionModal();
       }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        switchView("ledger");
+        els.searchInput.focus();
+      }
     });
   }
 
